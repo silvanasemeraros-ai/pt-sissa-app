@@ -9825,13 +9825,20 @@ function discoverOrphanExercisesFrom(raw){
 }
 function getExerciseHistoryFrom(raw, exId){
   const points = [];
+  /* Lo stesso esercizio compare con id diversi nei vari cicli (es.
+     leg-press-45 e nov26-leg-press-45): la storia li unisce, cosi' scegliere
+     l'esercizio in uno qualsiasi dei cicli mostra tutte le sessioni. Per ogni
+     sessione conta il kg piu' alto tra tutte le serie. */
+  const canon = canonicoEsercizio(exId);
   raw.forEach(s=>{
-    const entry = s.log.esercizi && s.log.esercizi[exId];
-    if(!entry) return;
+    const esx = s.log.esercizi || {};
     let best = null;
-    (entry.sets||[]).forEach(r=>{
-      const kg = parseFloat(r.kg);
-      if(!isNaN(kg) && (best === null || kg > best.kg)) best = {kg, reps:r.reps};
+    Object.keys(esx).forEach(id=>{
+      if(id !== exId && canonicoEsercizio(id) !== canon) return;
+      (esx[id].sets||[]).forEach(r=>{
+        const kg = parseFloat(r.kg);
+        if(!isNaN(kg) && (best === null || kg > best.kg)) best = {kg, reps:r.reps};
+      });
     });
     if(best) points.push({date:s.date, kg:best.kg, reps:best.reps, sessionId:s.sessionId});
   });
@@ -10062,26 +10069,44 @@ async function renderStatsEsercizi(){
     </div>
   `;
   document.getElementById('pickerTitle').textContent = 'Scegli esercizio';
+  /* Lista unica degli esercizi, senza divisione per cicli: lo stesso esercizio
+     (stesso id canonico) compare una sola volta, sotto la giornata del ciclo
+     piu' recente in cui c'e', e le sue statistiche uniscono tutti i cicli. */
+  const vistiCanon = new Set();
+  const selCanon = canonicoEsercizio(statsSel.exId);
+  const gruppiPicker = [];
+  [...CICLI].reverse().forEach(c=>{
+    c.giorni.forEach(g=>{
+      const items = g.esercizi.filter(e=>{
+        const cn = canonicoEsercizio(e.id);
+        if(vistiCanon.has(cn)) return false;
+        vistiCanon.add(cn); return true;
+      });
+      if(items.length) gruppiPicker.push({ g, items });
+    });
+  });
+  const orfaniPicker = Object.values(orphans).filter(o=>{
+    const cn = canonicoEsercizio(o.id);
+    if(vistiCanon.has(cn)) return false;
+    vistiCanon.add(cn); return true;
+  });
   document.getElementById('pickerScroll').innerHTML = `
-    ${CICLI.map(c=>`
-      <div class="picker-ciclo-label">${c.nome}${c.stato==='precedente'?' (archiviato)':''}</div>
-      ${c.giorni.map(g=>`
-        <div class="picker-group">
-          <div class="picker-group-label">${g.label} · ${g.meta}</div>
-          ${g.esercizi.map(e=>`
-            <button class="picker-item ${statsSel.exId===e.id?'sel':''}" data-exid="${e.id}" data-name="${e.n}" data-gl="${g.label}" data-gm="${g.meta}" data-sc="${e.sc||''}">
-              <span>${e.n}</span>${statsSel.exId===e.id ? ICO.check : ''}
-            </button>
-          `).join('')}
-        </div>
-      `).join('')}
+    ${gruppiPicker.map(({g, items})=>`
+      <div class="picker-group">
+        <div class="picker-group-label">${g.label} · ${g.meta}</div>
+        ${items.map(e=>`
+          <button class="picker-item ${selCanon===canonicoEsercizio(e.id)?'sel':''}" data-exid="${e.id}" data-name="${e.n}" data-gl="${g.label}" data-gm="${g.meta}" data-sc="${e.sc||''}">
+            <span>${e.n}</span>${selCanon===canonicoEsercizio(e.id) ? ICO.check : ''}
+          </button>
+        `).join('')}
+      </div>
     `).join('')}
-    ${Object.keys(orphans).length ? `
+    ${orfaniPicker.length ? `
       <div class="picker-ciclo-label">Esercizi non più in scheda</div>
       <div class="picker-group">
-        ${Object.values(orphans).map(o=>`
-          <button class="picker-item ${statsSel.exId===o.id?'sel':''}" data-exid="${o.id}" data-name="${o.name}" data-gl="Storico" data-gm="" data-sc="${o.sc||''}">
-            <span>${o.name}</span>${statsSel.exId===o.id ? ICO.check : ''}
+        ${orfaniPicker.map(o=>`
+          <button class="picker-item ${selCanon===canonicoEsercizio(o.id)?'sel':''}" data-exid="${o.id}" data-name="${o.name}" data-gl="Storico" data-gm="" data-sc="${o.sc||''}">
+            <span>${o.name}</span>${selCanon===canonicoEsercizio(o.id) ? ICO.check : ''}
           </button>
         `).join('')}
       </div>
