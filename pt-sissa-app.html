@@ -1424,11 +1424,6 @@ const CICLI = [
                 esec:"Concentrica: piega i gomiti portando i manubri verso le spalle, senza oscillare il busto. Eccentrica: scendi controllata fino quasi alla distensione completa.",
                 muscolo:"Bicipite e brachiale, con la presa neutra che coinvolge di più l'avambraccio rispetto al curl tradizionale.",
                 resp:"Espira salendo, inspira scendendo."}},
-        {id:'nov26-plank', n:'Plank', s:3, sc:'3×30-40 sec', rec:60, recLabel:'60 sec',
-          info:{setup:"A terra in appoggio sugli avambracci (gomiti sotto le spalle, avambracci paralleli) e sulle punte dei piedi, piedi alla larghezza dei fianchi. Corpo in linea retta dalla testa ai talloni, bacino in leggera retroversione, né troppo alto né troppo basso.",
-                esec:"Isometrico: mantieni la posizione per l'intera durata contraendo addome e glutei, senza far cedere i fianchi verso il basso né alzarli a 'tetto'. Respira normalmente per tutta la tenuta.",
-                muscolo:"Core (retto e trasverso dell'addome, obliqui) in contrazione isometrica, insieme a glutei e spalle come stabilizzatori. Se senti solo la schiena bassa lavorare, il bacino sta probabilmente cedendo verso il basso.",
-                resp:"Respira in modo continuo e regolare per tutta la tenuta, senza trattenere il fiato."}},
       ]},
     { id:'nov26-g3', label:'Giorno 3', meta:'Lower B', sub:'Femorali, gluteo massimo e medio/piccolo',
       esercizi:[
@@ -1441,7 +1436,7 @@ const CICLI = [
                 resp:"Inspira in discesa, espira in spinta.",
                 glutei:"<b>Quale parte del gluteo:</b> gluteo massimo (soprattutto le fibre basse) come aiuto; con i piedi al centro della pedana il protagonista è il quadricipite.<br><b>Bruciore sul gluteo:</b> è normale non sentirlo bruciare: con l'assetto standard è un esercizio da quadricipite.<br><b>Per sentirlo di più:</b> piedi più in alto e un po' più larghi sulla pedana, discesa profonda senza mai staccare il bacino dal sedile, spinta dai talloni. Se in quel giorno il tuo obiettivo è il gluteo, la Glute Press è la scelta più mirata.",
                 attrezzatura:"Il tuo esercizio fisso di allungamento per questo giorno (prima era a scelta con il Glute Press nel Giorno 1): controparte dell'Hack squat del Giorno 1, così nella settimana li fai entrambi."}},
-        {id:'nov26-stacco-rumeno-manubri', n:'Stacco rumeno (RDL) con manubri', s:4, sc:'4×6-8', rpe:'7-8', rec:150, recLabel:'2-3 min',
+        {id:'nov26-stacco-rumeno-manubri', n:'Stacco rumeno (RDL) con manubri', s:4, sc:'4×6-8', rpe:'7-8', rec:150, recLabel:'2-3 min', gruppo:'nov26-rdl',
           note:'Dal 19 novembre 2026: 6-8 ripetizioni per serie con carico più alto, recupero lungo (2-3 min), sempre 1-2 ripetizioni prima del cedimento. Sali di carico solo quando completi tutte le serie a 8 ripetizioni pulite; sulle prime sessioni parti più leggera e trova il peso giusto.',
           info:{setup:"In piedi con i piedi alla larghezza dei fianchi, un manubrio per mano tenuto lungo i fianchi (non davanti alle cosce come con il bilanciere), palmi rivolti verso il corpo, ginocchia leggermente piegate e fisse per tutto il movimento, schiena neutra, sguardo avanti/basso senza sollevare il mento.",
                 esec:"Eccentrica: spingi i fianchi indietro facendo scorrere i manubri lungo le gambe, schiena dritta, finché senti un buon allungamento dei femorali. Concentrica: spingi i fianchi in avanti tornando eretta, contraendo i glutei in cima.",
@@ -1449,7 +1444,36 @@ const CICLI = [
                 muscolo:"Femorali e gluteo massimo, con la schiena bassa come stabilizzatore isometrico. Sensazione corretta: stiramento intenso dietro la coscia. Errore comune: arrotondare la schiena o piegare troppo le ginocchia.",
                 resp:"Inspira in discesa, espira nella risalita.",
                 glutei:"<b>Quale parte del gluteo:</b> gluteo massimo, soprattutto le fibre basse (la \"piega\" sotto il gluteo, quella che crea lo stacco tra gluteo e coscia), insieme ai femorali. Lavora in allungamento.<br><b>Bruciore sul gluteo:</b> è normale sentire soprattutto lo stiramento dietro le cosce e poco bruciore sul gluteo. Il gluteo lavora molto nella risalita, e di solito te ne accorgi dall'indolenzimento del giorno dopo più che durante la serie.<br><b>Per sentirlo di più:</b> il movimento parte dall'anca che va indietro, come se dovessi chiudere una porta col sedere; ginocchia leggermente piegate e ferme. In risalita pensa a \"spingere l'anca in avanti\" stringendo i glutei, senza tirare su con la schiena e senza inarcarti in cima. Punte dei piedi leggermente verso l'esterno e ginocchia appena un filo più piegate spostano un po' di lavoro dai femorali al gluteo.",
-                attrezzatura:"Unico hip-hinge fisso in scheda, subito dopo il Leg press: copre l'allungamento del gluteo con uno schema di movimento diverso (flessione dell'anca) e garantisce il lavoro sui femorali. Niente scelta con il bilanciere: con i manubri ogni braccio si muove in modo indipendente e naturale."}},
+                attrezzatura:"Hip-hinge del Giorno 3, subito dopo il Leg press: copre l'allungamento del gluteo con uno schema di movimento diverso (flessione dell'anca) e garantisce il lavoro sui femorali. Quando arrivi qui scegli lì per lì se fare la versione con manubri, con bilanciere o al multipower, in base a cosa trovi libero o preferisci. Ogni variante tiene il proprio storico separato: non confrontare i carichi tra l'una e l'altra."}},
+        {id:'nov26-stacco-rumeno-rdl', n:'Stacco rumeno (RDL) con bilanciere', s:4, sc:'4×6-8', rpe:'7-8', rec:150, recLabel:'2-3 min', gruppo:'nov26-rdl',
+          note:'Dal 19 novembre 2026: 6-8 ripetizioni per serie con carico più alto, recupero lungo (2-3 min), sempre 1-2 ripetizioni prima del cedimento. Sali di carico solo quando completi tutte le serie a 8 ripetizioni pulite; sulle prime sessioni parti più leggera e trova il peso giusto.',
+          info:{setup:"In piedi con i piedi alla larghezza dei fianchi, bilanciere appoggiato sulle cosce, presa prona (palmi verso di te) poco più larga delle spalle, ginocchia leggermente piegate e fisse per tutto il movimento, schiena neutra (le curve naturali della colonna mantenute, senza arrotondare né inarcare), sguardo avanti/basso senza sollevare il mento.",
+                esec:"Eccentrica: spingi i fianchi indietro facendo scorrere il bilanciere lungo le cosce, schiena dritta, finché senti un buon allungamento dei femorali (di solito poco sotto il ginocchio). Concentrica: spingi i fianchi in avanti tornando eretta, contraendo i glutei in cima.",
+                spinta:"Peso su tallone e centro piede per tutto il movimento; in risalita spingi il pavimento con tutta la pianta. Se ti senti sbilanciata sulle punte, stai piegando troppo le ginocchia o il peso si allontana dalle gambe.",
+                muscolo:"Femorali e gluteo massimo, con la schiena bassa come stabilizzatore isometrico. Sensazione corretta: stiramento intenso dietro la coscia. Errore comune: arrotondare la schiena o piegare troppo le ginocchia.",
+                resp:"Inspira in discesa, espira nella risalita.",
+                glutei:"<b>Quale parte del gluteo:</b> gluteo massimo, soprattutto le fibre basse (la \"piega\" sotto il gluteo, quella che crea lo stacco tra gluteo e coscia), insieme ai femorali. Lavora in allungamento.<br><b>Bruciore sul gluteo:</b> è normale sentire soprattutto lo stiramento dietro le cosce e poco bruciore sul gluteo. Il gluteo lavora molto nella risalita, e di solito te ne accorgi dall'indolenzimento del giorno dopo più che durante la serie.<br><b>Per sentirlo di più:</b> il movimento parte dall'anca che va indietro, come se dovessi chiudere una porta col sedere; ginocchia leggermente piegate e ferme. In risalita pensa a \"spingere l'anca in avanti\" stringendo i glutei, senza tirare su con la schiena e senza inarcarti in cima. Punte dei piedi leggermente verso l'esterno e ginocchia appena un filo più piegate spostano un po' di lavoro dai femorali al gluteo.",
+                attrezzatura:"Versione con il carico massimo più alto: il bilanciere scorre vicino alle cosce e te lo tiene vicino al corpo. Ha un proprio storico separato da manubri e multipower: i kg non vanno confrontati tra le varianti."}},
+        {id:'nov26-stacco-rumeno-multipower', n:'Stacco rumeno (RDL) al multipower', s:4, sc:'4×6-8', rpe:'7-8', rec:150, recLabel:'2-3 min', gruppo:'nov26-rdl',
+          note:'Dal 19 novembre 2026: 6-8 ripetizioni per serie con carico più alto, recupero lungo (2-3 min), sempre 1-2 ripetizioni prima del cedimento. Sali di carico solo quando completi tutte le serie a 8 ripetizioni pulite; sulle prime sessioni parti più leggera e trova il peso giusto.',
+          info:{setup:"Bilanciere del multipower (la macchina Smith, con il bilanciere che scorre su binari verticali fissi) sbloccato all'altezza delle cosce, presa prona (palmi verso di te) poco più larga delle spalle. Piedi alla larghezza dei fianchi e un piccolo passo AVANTI rispetto alla linea del bilanciere (circa 10-15 cm): la barra scende solo in verticale, quindi così riesce a scorrere vicino alle gambe mentre i fianchi vanno indietro. Ginocchia leggermente piegate e fisse, schiena neutra, sguardo avanti/basso. Regola i fermi di sicurezza appena sotto il punto più basso che raggiungi, così puoi appoggiare la barra se ti stanchi.",
+                esec:"Eccentrica (discesa, 2-3 secondi): spingi i fianchi indietro e lascia scendere il bilanciere in verticale lungo cosce e stinchi, schiena dritta, finché senti un buon allungamento dei femorali (di solito poco sotto il ginocchio). Concentrica (risalita): spingi i fianchi in avanti tornando eretta, glutei stretti in cima. A fine serie rimetti il bilanciere sui ganci ruotando i polsi.",
+                spinta:"Peso su tallone e centro piede per tutto il movimento; in risalita spingi il pavimento con tutta la pianta. Se ti senti sbilanciata sulle punte, i piedi sono troppo avanti o stai piegando troppo le ginocchia.",
+                muscolo:"Femorali e gluteo massimo, come nelle altre due varianti. Il binario fisso rende il movimento guidato: la schiena bassa e la presa lavorano meno che con i manubri e il bilanciere libero. Errore comune: piedi sulla linea del bilanciere o dietro, che costringe a piegare le ginocchia e trasforma il movimento in uno squat.",
+                resp:"Inspira in discesa, espira nella risalita.",
+                glutei:"<b>Quale parte del gluteo:</b> gluteo massimo, soprattutto le fibre basse (la \"piega\" sotto il gluteo, quella che crea lo stacco tra gluteo e coscia), insieme ai femorali. Lavora in allungamento.<br><b>Bruciore sul gluteo:</b> è normale sentire soprattutto lo stiramento dietro le cosce e poco bruciore sul gluteo; il gluteo lavora molto nella risalita e di solito te ne accorgi dall'indolenzimento del giorno dopo.<br><b>Per sentirlo di più:</b> il movimento parte dall'anca che va indietro, come se dovessi chiudere una porta col sedere; in risalita pensa a \"spingere l'anca in avanti\" stringendo i glutei, senza tirare su con la schiena e senza inarcarti in cima.",
+                attrezzatura:"Controlla quanto pesa la barra del tuo multipower (spesso 10-20 kg, a volte è bilanciata e pesa meno): parti dalla sola barra e sali di 2,5 kg alla volta. Stesso movimento delle altre due varianti ma con un carico utilizzabile diverso, quindi ha un proprio storico separato.",
+                attenzione:"Se senti la schiena bassa che si arrotonda a fine discesa, fermati un po' prima: la profondità giusta è quella in cui la schiena resta neutra."}},
+        {id:'nov26-stacco-rumeno-glutebuilder', n:'Stacco rumeno (RDL) alla macchina GluteBuilder', s:4, sc:'4×6-8', rpe:'7-8', rec:150, recLabel:'2-3 min', gruppo:'nov26-rdl',
+          note:'Dal 19 novembre 2026: 6-8 ripetizioni per serie con carico più alto, recupero lungo (2-3 min), sempre 1-2 ripetizioni prima del cedimento. Sali di carico solo quando completi tutte le serie a 8 ripetizioni pulite; sulle prime sessioni parti più leggera e trova il peso giusto.',
+          info:{setup:"Stesso macchinario GluteBuilder del Reverse Lunge, ma usato per un esercizio diverso: uno stacco rumeno in appoggio su entrambi i piedi. Piedi alla larghezza dei fianchi, peso su tallone e centro piede, ginocchia leggermente piegate e fisse per tutto il movimento, schiena neutra (le curve naturali della colonna mantenute, senza arrotondare né inarcare), sguardo avanti/basso senza sollevare il mento. Mani sulle maniglie, braccia distese.",
+                esec:"Eccentrica (discesa, 2-3 secondi): spingi i fianchi indietro lasciando che il busto si inclini in avanti con la schiena dritta, finché senti un buon allungamento dei femorali. Concentrica (risalita): spingi i fianchi in avanti tornando eretta, glutei stretti in cima, senza inarcare la schiena.",
+                spinta:"Peso su tallone e centro piede per tutto il movimento; in risalita spingi il pavimento con tutta la pianta. Se ti senti sbilanciata sulle punte, stai piegando troppo le ginocchia.",
+                muscolo:"Femorali e gluteo massimo, come nelle altre varianti dello stacco rumeno. Il movimento è guidato dalla macchina: serve meno equilibrio e la presa lavora poco. Sensazione corretta: stiramento intenso dietro la coscia. Errore comune: arrotondare la schiena o piegare troppo le ginocchia, che lo trasforma in uno squat.",
+                resp:"Inspira in discesa, espira nella risalita.",
+                glutei:"<b>Quale parte del gluteo:</b> gluteo massimo, soprattutto le fibre basse (la \"piega\" sotto il gluteo, quella che crea lo stacco tra gluteo e coscia), insieme ai femorali. Lavora in allungamento.<br><b>Bruciore sul gluteo:</b> è normale sentire soprattutto lo stiramento dietro le cosce e poco bruciore sul gluteo; il gluteo lavora molto nella risalita e di solito te ne accorgi dall'indolenzimento del giorno dopo.<br><b>Per sentirlo di più:</b> il movimento parte dall'anca che va indietro, come se dovessi chiudere una porta col sedere; in risalita pensa a \"spingere l'anca in avanti\" stringendo i glutei, senza tirare su con la schiena e senza inarcarti in cima.",
+                attrezzatura:"Stesso macchinario del Reverse Lunge, ma movimento diverso: qui è uno stacco rumeno, non un affondo. Il carico guidato ti tiene stabile, ma ha un proprio storico separato dalle altre varianti: i kg non vanno confrontati. Regola la posizione sulla macchina la prima volta partendo leggera, cercando il punto in cui senti i femorali e non la schiena bassa.",
+                attenzione:"Se senti la schiena bassa che si arrotonda a fine discesa, fermati un po' prima: la profondità giusta è quella in cui la schiena resta neutra."}},
         {id:'nov26-reverse-lunge-glutebuilder', n:'Reverse Lunge (macchina GluteBuilder)', s:3, sc:'3×10-12', rpe:'7-8', rec:90, recLabel:'90 sec', perLato:true, gruppo:'nov26-accosciata-g3',
           info:{setup:"Stessa posizione di partenza degli Affondi bulgari con manubri: piede anteriore piantato sulla pedana bassa della macchina, piede posteriore appoggiato con la punta sulla pedana rialzata sul retro (collegata al braccio dei pesi), ginocchio posteriore leggermente piegato. Mani salde sulle maniglie verticali ai lati.",
                 esec:"Eccentrica (discesa): scendi in affondo piegando il ginocchio anteriore, bacino che scende dritto verso il basso — movimento guidato dalla macchina su un binario fisso. Concentrica (risalita): spingi con il tallone del piede anteriore per risalire E allo stesso tempo tiri le maniglie verso di te con le braccia — è questa combinazione a sollevare davvero il peso, non la gamba da sola.",
@@ -1508,13 +1532,6 @@ const CICLI = [
                 resp:"Espira piegando le ginocchia, inspira tornando giù.",
                 glutei:"<b>Gluteo:</b> non coinvolto: lavorano solo i femorali (dietro la coscia). È normale non sentire il gluteo.",
                 attrezzatura:"Stessa macchina del leg extension del Giorno 1 — due funzioni sulla stessa stazione, entrambe da seduta."}},
-        {id:'nov26-vacuum', n:'Vacuum addominale', s:3, sc:'3×20 sec', rec:45, recLabel:'30-45 sec',
-          info:{setup:"Per le prime settimane: sdraiata a pancia in su (supina), ginocchia piegate e piedi appoggiati a terra alla larghezza dei fianchi, braccia lungo i fianchi. Schiena neutra: la parte bassa mantiene la sua piccola curva naturale, senza schiacciarla a terra e senza inarcarla. Quando ti viene facile, puoi farlo a quattro zampe (mani sotto le spalle, ginocchia sotto le anche) e più avanti in piedi o seduta.",
-                esec:"PRIMA DI INIZIARE — trova il muscolo: appoggia una mano sulla pancia, due dita sotto l'ombelico, e fai un colpetto di tosse o soffia forte come per spegnere una candela: la pancia sotto le dita che si indurisce e rientra è il trasverso, il muscolo che userai. 1) INSPIRA (3-4 secondi): dal naso, lentamente, lasciando che la pancia si gonfi un po'. 2) ESPIRA (5-6 secondi): dalla bocca, labbra socchiuse come se soffiassi su una candela senza spegnerla, finché non hai svuotato del tutto i polmoni — nelle ultime \"gocce\" d'aria sentirai già la pancia che rientra da sola. 3) RISUCCHIA: a polmoni vuoti chiudi la bocca e tira l'ombelico verso la colonna e leggermente verso l'alto, sotto le costole, come per chiudere un paio di jeans strettissimi; la pancia diventa piatta o un po' concava e le costole si sollevano leggermente. Bacino, schiena e spalle restano fermi. 4) TIENI (20 secondi): mantieni la pancia risucchiata facendo piccoli respiri corti dal naso con la parte alta del petto, come piccoli sorsi d'aria; conta lentamente; se senti la pancia che \"scappa\" in fuori, ritirala dentro. 5) RILASCIA (2-3 secondi): lascia andare la pancia piano, non di colpo, poi fai 2-3 respiri normali e profondi. Questa è una serie: riposa 30-45 secondi e ripeti per 3 serie. È una contrazione di tenuta (isometrica), non un movimento: niente si muove tranne la pancia che rientra. ERRORI COMUNI: trattenere il fiato a petto chiuso invece di respirare piano; spingere la pancia in fuori o \"indurirla\" come in un crunch (lavora il retto addominale, non il trasverso); spingere verso il basso come per un ponzamento (la tensione va verso l'alto e dentro, mai verso il basso); schiacciare la schiena a terra o sollevare il bacino; irrigidire collo e spalle.",
-                muscolo:"Trasverso dell'addome: il muscolo più profondo dell'addome, che avvolge la vita come un corsetto naturale e tiene la pancia contenuta. Non è un esercizio per \"bruciare\" la pancia (non esiste il dimagrimento localizzato), ma per rinforzare questo corsetto, migliorare il controllo del core e aiutare la postura. Corretto se senti la pancia sotto l'ombelico che rientra e \"si stringe\" in profondità; sbagliato se il bacino si muove, la schiena si inarca o si appiattisce, o se stai solo trattenendo il fiato senza contrarre.",
-                resp:"La chiave è l'espirazione completa all'inizio: senza aria nei polmoni la pancia rientra molto di più. Durante la tenuta respira piano e corto con il petto, senza mai lasciare uscire la pancia. Se ti viene da trattenere il fiato, accorcia la tenuta (anche 10-15 secondi all'inizio va benissimo).",
-                attenzione:"Fallo lontano dai pasti abbondanti (a fine seduta va bene, a stomaco pieno no). Collo e spalle rilassati, mento leggermente rientrato: tutta la tensione è sulla pancia, non sul collo. Se ti gira la testa, rilascia subito e respira normalmente prima della serie successiva.",
-                attrezzatura:"Nuovo in questo ciclo, aggiunto il 16 ottobre 2026: nessuna attrezzatura, basta un tappetino. Progressione: quando 3×20 secondi ti vengono facili, passa a 3×30 secondi, poi alla versione a quattro zampe."}},
         {id:'nov26-dead-hang-g3', n:'Dead hang (sospensione alla sbarra)', s:2, sc:'2×max (obiettivo 30-40 sec)', rec:60, recLabel:'60 sec',
           info:{setup:"Afferra la sbarra delle trazioni con i palmi rivolti in avanti, mani poco più larghe delle spalle, pollice chiuso attorno alla sbarra. Sali con un gradino o una panca, poi lasciati appendere a braccia completamente distese, piedi staccati da terra (se la sbarra è bassa piega le ginocchia). Gambe unite e ferme, addome leggermente contratto.",
                 esec:"È una tenuta (isometrica): resti appesa il più a lungo possibile senza muoverti, poi scendi appoggiando i piedi sul gradino. Scapole leggermente attive: non lasciare che le spalle salgano fino alle orecchie, tienile un filo abbassate. Nel campo ripetizioni dell'app segna i secondi che hai tenuto (kg = 0). Quando superi i 40 secondi per entrambe le serie, l'obiettivo è raggiunto: mantienilo.",
@@ -1576,13 +1593,6 @@ const CICLI = [
                 esec:"Concentrica: piega i gomiti portando i manubri verso le spalle, senza staccare i gomiti dal corpo né usare slancio. Eccentrica: distendi controllata fino a braccia quasi distese, sfruttando l'inclinazione per un buon allungamento.",
                 muscolo:"Bicipite in isolamento, con l'inclinazione della panca che aumenta l'allungamento rispetto al curl in piedi.",
                 resp:"Espira salendo, inspira scendendo."}},
-        {id:'nov26-reverse-crunch', n:'Reverse Crunch a corpo libero', s:3, sc:'3×15-20', rec:50, recLabel:'45-60 sec',
-          info:{setup:"Sdraiata supina (a terra o su panca piana), mani lungo i fianchi o leggermente sotto il bacino come appoggio, ginocchia piegate a circa 90°, piedi sollevati da terra.",
-                esec:"Concentrica: contrai la parte bassa degli addominali sollevando il bacino da terra e portando le ginocchia verso il petto — un \"arrotolamento\" del bacino verso l'alto, non un calcio delle gambe. Eccentrica: torna giù controllata, senza far cadere le gambe di scatto né inarcare la schiena in fondo.",
-                muscolo:"Retto addominale, soprattutto la porzione bassa. Errore comune: usare lo slancio delle gambe o spingere con le mani sotto il bacino invece di far lavorare l'addome.",
-                resp:"Espira contraendo/sollevando, inspira scendendo.",
-                attenzione:"A differenza del crunch classico, niente presa dietro la nuca: zero tensione sul collo, scelta deliberata vista la tua storia di fastidio cervicale.",
-                attrezzatura:"Nuovo in questo ciclo: esercizio addominale in più rispetto al ciclo di settembre-ottobre."}},
       ]},
   ]},
 ];
@@ -1955,7 +1965,10 @@ function contaSlot(giorno){
    sbagliato solo perché era il primo della lista. */
 function blankLog(giorno, scelte){
   const scelteFinali = Object.assign({}, scelte||{});
-  const log = { date:todayLocalISO(), giornoId:giorno.id, giornoLabel:giorno.label, giornoMeta:giorno.meta, cicloId:giorno.cicloId, esercizi:{} };
+  /* inCorso:true = sessione iniziata e non ancora salvata con "Salva sessione":
+     se l'app si chiude a meta' allenamento, alla riapertura riparte da qui
+     (vedi riprendiAllenamentoInCorso). */
+  const log = { date:todayLocalISO(), giornoId:giorno.id, giornoLabel:giorno.label, giornoMeta:giorno.meta, cicloId:giorno.cicloId, inCorso:true, esercizi:{} };
   const gruppiGestiti = new Set();
   giorno.esercizi.forEach(ex=>{
     if(ex.gruppo){
@@ -2167,6 +2180,16 @@ const MISURE_UNITS = {
   peso:'kg',
 };
 const MISURE_ORDER = MISURE_GROUPS.flatMap(g=>g.keys);
+/* Peso e circonferenze si registrano separatamente: 'peso' = solo il peso,
+   'circ' = tutte le circonferenze. I dati restano nello stesso archivio
+   (misure-<id>), quindi le rilevazioni gia' salvate non si perdono: una vecchia
+   rilevazione mista compare in entrambe le liste, ciascuna con la sua parte. */
+const MISURE_PESO_KEYS = ['peso'];
+const MISURE_CIRC_KEYS = MISURE_ORDER.filter(k=>!MISURE_PESO_KEYS.includes(k));
+function misureKeysOf(mode){ return mode==='peso' ? MISURE_PESO_KEYS : MISURE_CIRC_KEYS; }
+function misureHasMode(entry, mode){
+  return misureKeysOf(mode).some(k=> entry.values && entry.values[k]!==undefined && entry.values[k]!=='');
+}
 /* Suggerimento breve per singolo campo, mostrato inline accanto all'input
    (si apre/chiude con l'icona (i)) così non serve più aprire la guida
    completa ogni volta che si prende una nuova misura. */
@@ -2451,8 +2474,16 @@ function renderAllenamento(){
         <button class="home-card" data-go="misure">
           <div class="hc-ico">${ICO.rulerHome}</div>
           <div class="hc-info">
-            <div class="hc-title">Misure</div>
-            <div class="hc-sub">Registra le circonferenze del corpo</div>
+            <div class="hc-title">Circonferenze</div>
+            <div class="hc-sub">Registra le misure del corpo (cm)</div>
+          </div>
+          <div class="hc-arrow">${ICO.chev}</div>
+        </button>
+        <button class="home-card" data-go="peso">
+          <div class="hc-ico">${ICO.rulerHome}</div>
+          <div class="hc-info">
+            <div class="hc-title">Peso</div>
+            <div class="hc-sub">Registra il peso corporeo (kg)</div>
           </div>
           <div class="hc-arrow">${ICO.chev}</div>
         </button>
@@ -2480,7 +2511,8 @@ function renderAllenamento(){
     btn.addEventListener('click', ()=>{
       const go = btn.dataset.go;
       if(go==='cicli') renderCicli();
-      else if(go==='misure') renderMisure();
+      else if(go==='misure') renderMisure(undefined,'circ');
+      else if(go==='peso') renderMisure(undefined,'peso');
       else if(go==='stats') renderStats();
       else renderCronologia();
     });
@@ -2577,7 +2609,8 @@ async function loadAllenamentoSummary(){
    ingredienti nel piano originale): sono modellate come un'unica voce con
    unit '%' cosi' l'utente puo' comunque segnalare di averne mangiata solo
    una parte, riusando esattamente la stessa logica di calcolo. */
-const ALIM_TARGET = { kcal:1900, p:100, c:240, g:60 };
+/* Target aggiornato il 30 novembre 2026: 2100 kcal, proteine 2 g/kg, carboidrati 6 g/kg, grassi ~25%. */
+const ALIM_TARGET = { kcal:2100, p:100, c:295, g:58 };
 /* Integratori giornalieri: fissi, uguali in ogni variante (a differenza dei
    pasti, non cambiano da un giorno all'altro del piano) — per questo sono
    una lista a parte e non fanno parte di ALIM_GIORNI. Non contano nel calcolo
@@ -2615,7 +2648,7 @@ const ALIM_CENE_RICETTE = {
     "ingredienti": [
       {
         "n": "Patate",
-        "qty": 375,
+        "qty": 450,
         "unit": "g"
       },
       {
@@ -2679,7 +2712,7 @@ const ALIM_CENE_RICETTE = {
       },
       {
         "n": "Patate",
-        "qty": 240,
+        "qty": 320,
         "unit": "g"
       },
       {
@@ -2743,7 +2776,7 @@ const ALIM_CENE_RICETTE = {
       },
       {
         "n": "Pane ai cereali",
-        "qty": 47.5,
+        "qty": 70,
         "unit": "g"
       },
       {
@@ -2942,12 +2975,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Cereali (cocopops / riso soffiato)",
-            "def": 35,
+            "def": 55,
             "unit": "g",
-            "kcal": 146.1,
-            "p": 1.5,
-            "c": 27.7,
-            "g": 1.4
+            "kcal": 229.6,
+            "p": 2.4,
+            "c": 43.5,
+            "g": 2.2
           },
           {
             "n": "Latte d'avena (Lidl, senza zuccheri)",
@@ -2995,12 +3028,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Pasta (peso a crudo)",
-            "def": 78,
+            "def": 100,
             "unit": "g",
-            "kcal": 291.9,
-            "p": 9.7,
-            "c": 56.8,
-            "g": 0.2
+            "kcal": 374.2,
+            "p": 12.4,
+            "c": 72.8,
+            "g": 0.3
           },
           {
             "n": "Tonno sott'olio sgocciolato",
@@ -3074,12 +3107,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Patate",
-            "def": 375,
+            "def": 450,
             "unit": "g",
-            "kcal": 289.6,
-            "p": 7.6,
-            "c": 65.1,
-            "g": 0.4
+            "kcal": 347.5,
+            "p": 9.1,
+            "c": 78.1,
+            "g": 0.5
           },
           {
             "n": "Uova",
@@ -3152,12 +3185,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Cereali (cocopops / riso soffiato)",
-            "def": 35,
+            "def": 55,
             "unit": "g",
-            "kcal": 146.1,
-            "p": 1.5,
-            "c": 27.7,
-            "g": 1.4
+            "kcal": 229.6,
+            "p": 2.4,
+            "c": 43.5,
+            "g": 2.2
           },
           {
             "n": "Latte d'avena (Lidl, senza zuccheri)",
@@ -3205,12 +3238,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Pasta (peso a crudo)",
-            "def": 93,
+            "def": 115,
             "unit": "g",
-            "kcal": 325.0,
-            "p": 11.8,
-            "c": 66.6,
-            "g": 0.3
+            "kcal": 401.9,
+            "p": 14.6,
+            "c": 82.4,
+            "g": 0.4
           },
           {
             "n": "Pomodorini",
@@ -3284,12 +3317,12 @@ const ALIM_GIORNI = [
           },
           {
             "n": "Patate",
-            "def": 240,
+            "def": 320,
             "unit": "g",
-            "kcal": 185.7,
-            "p": 4.9,
-            "c": 42.1,
-            "g": 0.2
+            "kcal": 247.6,
+            "p": 6.5,
+            "c": 56.1,
+            "g": 0.3
           },
           {
             "n": "Albume d'uovo",
@@ -3335,12 +3368,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Cereali (cocopops / riso soffiato)",
-            "def": 35,
+            "def": 55,
             "unit": "g",
-            "kcal": 146.1,
-            "p": 1.5,
-            "c": 27.7,
-            "g": 1.4
+            "kcal": 229.6,
+            "p": 2.4,
+            "c": 43.5,
+            "g": 2.2
           },
           {
             "n": "Latte d'avena (Lidl, senza zuccheri)",
@@ -3388,11 +3421,11 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Pasta (peso a crudo)",
-            "def": 78,
+            "def": 100,
             "unit": "g",
-            "kcal": 279.3,
-            "p": 9.9,
-            "c": 58.9,
+            "kcal": 358.1,
+            "p": 12.7,
+            "c": 75.5,
             "g": 0.0
           },
           {
@@ -3512,12 +3545,12 @@ const ALIM_GIORNI = [
           },
           {
             "n": "Pane ai cereali (contorno)",
-            "def": 47.5,
+            "def": 70,
             "unit": "g",
-            "kcal": 145.6,
-            "p": 4.8,
-            "c": 23.3,
-            "g": 1.6
+            "kcal": 214.6,
+            "p": 7.1,
+            "c": 34.3,
+            "g": 2.4
           }
         ]
       }
@@ -3536,12 +3569,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Cereali (cocopops / riso soffiato)",
-            "def": 35,
+            "def": 55,
             "unit": "g",
-            "kcal": 146.1,
-            "p": 1.5,
-            "c": 27.7,
-            "g": 1.4
+            "kcal": 229.6,
+            "p": 2.4,
+            "c": 43.5,
+            "g": 2.2
           },
           {
             "n": "Latte d'avena (Lidl, senza zuccheri)",
@@ -3589,12 +3622,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Pasta (peso a crudo)",
-            "def": 78,
+            "def": 100,
             "unit": "g",
-            "kcal": 291.9,
-            "p": 9.7,
-            "c": 56.8,
-            "g": 0.2
+            "kcal": 374.2,
+            "p": 12.4,
+            "c": 72.8,
+            "g": 0.3
           },
           {
             "n": "Tonno sott'olio sgocciolato",
@@ -3746,12 +3779,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Cereali (cocopops / riso soffiato)",
-            "def": 35,
+            "def": 55,
             "unit": "g",
-            "kcal": 146.1,
-            "p": 1.5,
-            "c": 27.7,
-            "g": 1.4
+            "kcal": 229.6,
+            "p": 2.4,
+            "c": 43.5,
+            "g": 2.2
           },
           {
             "n": "Latte d'avena (Lidl, senza zuccheri)",
@@ -3799,12 +3832,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Pasta (peso a crudo)",
-            "def": 93,
+            "def": 115,
             "unit": "g",
-            "kcal": 325.0,
-            "p": 11.8,
-            "c": 66.6,
-            "g": 0.3
+            "kcal": 401.9,
+            "p": 14.6,
+            "c": 82.4,
+            "g": 0.4
           },
           {
             "n": "Pomodorini",
@@ -3956,12 +3989,12 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Cereali (cocopops / riso soffiato)",
-            "def": 35,
+            "def": 55,
             "unit": "g",
-            "kcal": 146.1,
-            "p": 1.5,
-            "c": 27.7,
-            "g": 1.4
+            "kcal": 229.6,
+            "p": 2.4,
+            "c": 43.5,
+            "g": 2.2
           },
           {
             "n": "Latte d'avena (Lidl, senza zuccheri)",
@@ -4009,11 +4042,11 @@ const ALIM_GIORNI = [
         "ingredienti": [
           {
             "n": "Pasta (peso a crudo)",
-            "def": 78,
+            "def": 130,
             "unit": "g",
-            "kcal": 279.3,
-            "p": 9.9,
-            "c": 58.9,
+            "kcal": 465.5,
+            "p": 16.5,
+            "c": 98.2,
             "g": 0.0
           },
           {
@@ -4171,13 +4204,13 @@ const ALIM_GIORNI = [
      ricontrollati sui totali giornalieri del documento (entro ~3%). */
   {"id":"alim-sg-sab","giornoSettimana":"sabato","lettera":"G","cardSub":"Senza gonfiore (sabato) · Cena: libera · Pranzo: Pasta con tonno e pomodorini","pasti":[
       {"id":"colazione","label":"Colazione","variante":"G","nome":"Pane tostato con prosciutto cotto, yogurt e banana","ingredienti":[
-        {"n": "Pane bianco in cassetta (Jaus)", "def": 60, "unit": "g", "kcal": 151.2, "p": 4.9, "c": 28.2, "g": 1.7},
+        {"n": "Pane bianco in cassetta (Jaus)", "def": 80, "unit": "g", "kcal": 201.6, "p": 6.5, "c": 37.6, "g": 2.3},
         {"n": "Prosciutto cotto magro", "def": 45, "unit": "g", "kcal": 48.1, "p": 8.9, "c": 0.4, "g": 1.4},
         {"n": "Yogurt senza lattosio", "def": 150, "unit": "g", "kcal": 63.0, "p": 6.3, "c": 7.8, "g": 0.4},
         {"n": "Marmellata di albicocche light (Hero)", "def": 20, "unit": "g", "kcal": 9.4, "p": 0.2, "c": 2.5, "g": 0.0},
-        {"n": "Banana", "def": 100, "unit": "g", "kcal": 95.2, "p": 1.2, "c": 21.7, "g": 0.4}]},
+        {"n": "Banana", "def": 120, "unit": "g", "kcal": 114.2, "p": 1.4, "c": 26.0, "g": 0.5}]},
       {"id":"pranzo","label":"Pranzo","variante":"G","nome":"Pasta con tonno e pomodorini","ingredienti":[
-        {"n": "Pasta di riso o mais (peso a crudo)", "def": 100, "unit": "g", "kcal": 356.0, "p": 7.2, "c": 79.0, "g": 1.5},
+        {"n": "Pasta di riso o mais (peso a crudo)", "def": 120, "unit": "g", "kcal": 427.2, "p": 8.6, "c": 94.8, "g": 1.8},
         {"n": "Tonno al naturale sgocciolato", "def": 100, "unit": "g", "kcal": 103.0, "p": 23.5, "c": 0.0, "g": 0.8},
         {"n": "Pomodori maturi", "def": 120, "unit": "g", "kcal": 23.6, "p": 0.8, "c": 4.4, "g": 0.4},
         {"n": "Olio EVO", "def": 16, "unit": "g", "kcal": 143.8, "p": 0.0, "c": 0.0, "g": 16.0}]},
@@ -4191,10 +4224,10 @@ const ALIM_GIORNI = [
         {"n": "Yogurt senza lattosio", "def": 200, "unit": "g", "kcal": 84.0, "p": 8.4, "c": 10.4, "g": 0.6},
         {"n": "Banana", "def": 100, "unit": "g", "kcal": 95.2, "p": 1.2, "c": 21.7, "g": 0.4},
         {"n": "Biscotti con gocce di cioccolato", "def": 30, "unit": "g", "kcal": 147.7, "p": 1.9, "c": 18.1, "g": 8.0},
-        {"n": "Coco Pops", "def": 40, "unit": "g", "kcal": 155.6, "p": 1.8, "c": 33.6, "g": 1.0},
+        {"n": "Coco Pops", "def": 55, "unit": "g", "kcal": 214.0, "p": 2.5, "c": 46.2, "g": 1.4},
         {"n": "Latte d'avena (Lidl, senza zuccheri)", "def": 200, "unit": "ml", "kcal": 82.0, "p": 1.2, "c": 12.0, "g": 3.0}]},
       {"id":"pranzo","label":"Pranzo","variante":"H","nome":"Riso con tacchino, pomodori e patate","ingredienti":[
-        {"n": "Riso (peso a crudo)", "def": 85, "unit": "g", "kcal": 298.3, "p": 5.7, "c": 67.1, "g": 0.5},
+        {"n": "Riso (peso a crudo)", "def": 105, "unit": "g", "kcal": 368.5, "p": 7.0, "c": 82.9, "g": 0.6},
         {"n": "Fesa di tacchino", "def": 150, "unit": "g", "kcal": 160.5, "p": 36.0, "c": 0.0, "g": 1.8},
         {"n": "Pomodori maturi", "def": 120, "unit": "g", "kcal": 23.6, "p": 0.8, "c": 4.4, "g": 0.4},
         {"n": "Patate", "def": 130, "unit": "g", "kcal": 100.4, "p": 2.6, "c": 22.6, "g": 0.1},
@@ -4209,16 +4242,16 @@ const ALIM_GIORNI = [
         {"n": "Parmigiano Reggiano", "def": 10, "unit": "g", "kcal": 39.3, "p": 3.3, "c": 0.0, "g": 2.7},
         {"n": "Prosciutto cotto", "def": 45, "unit": "g", "kcal": 65.4, "p": 9.1, "c": 0.5, "g": 3.0},
         {"n": "Olio EVO", "def": 5, "unit": "g", "kcal": 45.0, "p": 0.0, "c": 0.0, "g": 5.0},
-        {"n": "Pane bianco in cassetta (Jaus)", "def": 40, "unit": "g", "kcal": 100.8, "p": 3.2, "c": 18.8, "g": 1.2}]}]},
+        {"n": "Pane bianco in cassetta (Jaus)", "def": 60, "unit": "g", "kcal": 151.2, "p": 4.8, "c": 28.2, "g": 1.8}]}]},
   {"id":"alim-sg-lun","giornoSettimana":"lunedì","lettera":"I","cardSub":"Senza gonfiore (lunedì) · Cena: Riso con pollo, zucchine e patate · Pranzo: Pasta con pomodorini e mozzarella proteica","pasti":[
       {"id":"colazione","label":"Colazione","variante":"I","nome":"Pane tostato con prosciutto cotto, yogurt e banana","ingredienti":[
-        {"n": "Pane bianco in cassetta (Jaus)", "def": 60, "unit": "g", "kcal": 151.2, "p": 4.9, "c": 28.2, "g": 1.7},
+        {"n": "Pane bianco in cassetta (Jaus)", "def": 80, "unit": "g", "kcal": 201.6, "p": 6.5, "c": 37.6, "g": 2.3},
         {"n": "Prosciutto cotto magro", "def": 45, "unit": "g", "kcal": 48.1, "p": 8.9, "c": 0.4, "g": 1.4},
         {"n": "Yogurt senza lattosio", "def": 150, "unit": "g", "kcal": 63.0, "p": 6.3, "c": 7.8, "g": 0.4},
         {"n": "Marmellata di albicocche light (Hero)", "def": 20, "unit": "g", "kcal": 9.4, "p": 0.2, "c": 2.5, "g": 0.0},
-        {"n": "Banana", "def": 100, "unit": "g", "kcal": 95.2, "p": 1.2, "c": 21.7, "g": 0.4}]},
+        {"n": "Banana", "def": 120, "unit": "g", "kcal": 114.2, "p": 1.4, "c": 26.0, "g": 0.5}]},
       {"id":"pranzo","label":"Pranzo","variante":"I","nome":"Pasta con pomodorini e mozzarella proteica","ingredienti":[
-        {"n": "Pasta di riso o mais (peso a crudo)", "def": 105, "unit": "g", "kcal": 373.8, "p": 7.6, "c": 83.0, "g": 1.6},
+        {"n": "Pasta di riso o mais (peso a crudo)", "def": 125, "unit": "g", "kcal": 445.0, "p": 9.0, "c": 98.8, "g": 1.9},
         {"n": "Pomodorini", "def": 120, "unit": "g", "kcal": 22.6, "p": 1.1, "c": 4.4, "g": 0.2},
         {"n": "Mozzarella proteica", "def": 100, "unit": "g", "kcal": 159.7, "p": 20.0, "c": 2.1, "g": 6.5},
         {"n": "Parmigiano Reggiano", "def": 10, "unit": "g", "kcal": 39.3, "p": 3.3, "c": 0.0, "g": 2.7},
@@ -4229,7 +4262,7 @@ const ALIM_GIORNI = [
         {"n": "Yogurt senza lattosio", "def": 150, "unit": "g", "kcal": 63.0, "p": 6.3, "c": 7.8, "g": 0.4},
         {"n": "Arancia", "def": 130, "unit": "g", "kcal": 58.5, "p": 1.2, "c": 12.3, "g": 0.3}]},
       {"id":"cena","label":"Cena","variante":"I","nome":"Riso con pollo, zucchine e patate","ingredienti":[
-        {"n": "Riso (peso a crudo)", "def": 35, "unit": "g", "kcal": 122.8, "p": 2.3, "c": 27.6, "g": 0.2},
+        {"n": "Riso (peso a crudo)", "def": 55, "unit": "g", "kcal": 193.0, "p": 3.6, "c": 43.4, "g": 0.3},
         {"n": "Petto di pollo", "def": 170, "unit": "g", "kcal": 162.0, "p": 36.9, "c": 0.0, "g": 1.5},
         {"n": "Zucchine", "def": 100, "unit": "g", "kcal": 17.7, "p": 1.2, "c": 2.7, "g": 0.2},
         {"n": "Patate", "def": 90, "unit": "g", "kcal": 69.5, "p": 1.8, "c": 15.7, "g": 0.1},
@@ -4239,10 +4272,10 @@ const ALIM_GIORNI = [
         {"n": "Yogurt senza lattosio", "def": 200, "unit": "g", "kcal": 84.0, "p": 8.4, "c": 10.4, "g": 0.6},
         {"n": "Banana", "def": 100, "unit": "g", "kcal": 95.2, "p": 1.2, "c": 21.7, "g": 0.4},
         {"n": "Biscotti con gocce di cioccolato", "def": 30, "unit": "g", "kcal": 147.7, "p": 1.9, "c": 18.1, "g": 8.0},
-        {"n": "Coco Pops", "def": 40, "unit": "g", "kcal": 155.6, "p": 1.8, "c": 33.6, "g": 1.0},
+        {"n": "Coco Pops", "def": 55, "unit": "g", "kcal": 214.0, "p": 2.5, "c": 46.2, "g": 1.4},
         {"n": "Latte d'avena (Lidl, senza zuccheri)", "def": 200, "unit": "ml", "kcal": 82.0, "p": 1.2, "c": 12.0, "g": 3.0}]},
       {"id":"pranzo","label":"Pranzo","variante":"J","nome":"Pasta con pomodori e straccetti di tacchino","ingredienti":[
-        {"n": "Pasta di riso o mais (peso a crudo)", "def": 95, "unit": "g", "kcal": 338.2, "p": 6.8, "c": 75.0, "g": 1.4},
+        {"n": "Pasta di riso o mais (peso a crudo)", "def": 115, "unit": "g", "kcal": 409.4, "p": 8.2, "c": 90.8, "g": 1.7},
         {"n": "Pomodori maturi", "def": 120, "unit": "g", "kcal": 23.6, "p": 0.8, "c": 4.4, "g": 0.4},
         {"n": "Fesa di tacchino", "def": 120, "unit": "g", "kcal": 128.4, "p": 28.8, "c": 0.0, "g": 1.4},
         {"n": "Olio EVO", "def": 16, "unit": "g", "kcal": 143.8, "p": 0.0, "c": 0.0, "g": 16.0}]},
@@ -4250,20 +4283,20 @@ const ALIM_GIORNI = [
         {"n": "Yogurt senza lattosio", "def": 150, "unit": "g", "kcal": 63.0, "p": 6.3, "c": 7.8, "g": 0.4},
         {"n": "Arancia", "def": 130, "unit": "g", "kcal": 58.5, "p": 1.2, "c": 12.3, "g": 0.3}]},
       {"id":"cena","label":"Cena","variante":"J","nome":"Riso con nasello, carote e patate","ingredienti":[
-        {"n": "Riso (peso a crudo)", "def": 35, "unit": "g", "kcal": 122.8, "p": 2.3, "c": 27.6, "g": 0.2},
+        {"n": "Riso (peso a crudo)", "def": 55, "unit": "g", "kcal": 193.0, "p": 3.6, "c": 43.4, "g": 0.3},
         {"n": "Nasello (anche surgelato)", "def": 220, "unit": "g", "kcal": 156.2, "p": 35.2, "c": 0.0, "g": 1.8},
         {"n": "Carote", "def": 100, "unit": "g", "kcal": 35.0, "p": 1.1, "c": 7.6, "g": 0.2},
         {"n": "Patate", "def": 100, "unit": "g", "kcal": 77.2, "p": 2.0, "c": 17.4, "g": 0.1},
         {"n": "Olio EVO", "def": 26, "unit": "g", "kcal": 233.7, "p": 0.0, "c": 0.0, "g": 26.0}]}]},
   {"id":"alim-sg-mer","giornoSettimana":"mercoledì","lettera":"K","cardSub":"Senza gonfiore (mercoledì) · Cena: Frittata di zucchine e prosciutto cotto, con pane in cassetta · Pranzo: Pasta con pollo, patate e pomodori","pasti":[
       {"id":"colazione","label":"Colazione","variante":"K","nome":"Pane tostato con prosciutto cotto, yogurt e banana","ingredienti":[
-        {"n": "Pane bianco in cassetta (Jaus)", "def": 60, "unit": "g", "kcal": 151.2, "p": 4.9, "c": 28.2, "g": 1.7},
+        {"n": "Pane bianco in cassetta (Jaus)", "def": 80, "unit": "g", "kcal": 201.6, "p": 6.5, "c": 37.6, "g": 2.3},
         {"n": "Prosciutto cotto magro", "def": 45, "unit": "g", "kcal": 48.1, "p": 8.9, "c": 0.4, "g": 1.4},
         {"n": "Yogurt senza lattosio", "def": 150, "unit": "g", "kcal": 63.0, "p": 6.3, "c": 7.8, "g": 0.4},
         {"n": "Marmellata di albicocche light (Hero)", "def": 20, "unit": "g", "kcal": 9.4, "p": 0.2, "c": 2.5, "g": 0.0},
-        {"n": "Banana", "def": 100, "unit": "g", "kcal": 95.2, "p": 1.2, "c": 21.7, "g": 0.4}]},
+        {"n": "Banana", "def": 120, "unit": "g", "kcal": 114.2, "p": 1.4, "c": 26.0, "g": 0.5}]},
       {"id":"pranzo","label":"Pranzo","variante":"K","nome":"Pasta con pollo, patate e pomodori","ingredienti":[
-        {"n": "Pasta di riso o mais (peso a crudo)", "def": 85, "unit": "g", "kcal": 302.6, "p": 6.1, "c": 67.1, "g": 1.3},
+        {"n": "Pasta di riso o mais (peso a crudo)", "def": 105, "unit": "g", "kcal": 373.8, "p": 7.5, "c": 82.9, "g": 1.6},
         {"n": "Petto di pollo", "def": 150, "unit": "g", "kcal": 142.9, "p": 32.5, "c": 0.0, "g": 1.4},
         {"n": "Patate", "def": 120, "unit": "g", "kcal": 92.6, "p": 2.4, "c": 20.9, "g": 0.1},
         {"n": "Pomodori maturi", "def": 120, "unit": "g", "kcal": 23.6, "p": 0.8, "c": 4.4, "g": 0.4},
@@ -4280,16 +4313,16 @@ const ALIM_GIORNI = [
         {"n": "Parmigiano Reggiano", "def": 10, "unit": "g", "kcal": 39.3, "p": 3.3, "c": 0.0, "g": 2.7},
         {"n": "Prosciutto cotto", "def": 45, "unit": "g", "kcal": 65.4, "p": 9.1, "c": 0.5, "g": 3.0},
         {"n": "Olio EVO", "def": 5, "unit": "g", "kcal": 45.0, "p": 0.0, "c": 0.0, "g": 5.0},
-        {"n": "Pane bianco in cassetta (Jaus)", "def": 40, "unit": "g", "kcal": 100.8, "p": 3.2, "c": 18.8, "g": 1.2}]}]},
+        {"n": "Pane bianco in cassetta (Jaus)", "def": 60, "unit": "g", "kcal": 151.2, "p": 4.8, "c": 28.2, "g": 1.8}]}]},
   {"id":"alim-sg-gio","giornoSettimana":"giovedì","lettera":"L","cardSub":"Senza gonfiore (giovedì) · Cena: Riso con tacchino, patate e carote · Pranzo: Pasta con tonno e pomodorini","pasti":[
       {"id":"colazione","label":"Colazione","variante":"L","nome":"Yogurt, banana, biscotti e Coco Pops con latte","ingredienti":[
         {"n": "Yogurt senza lattosio", "def": 200, "unit": "g", "kcal": 84.0, "p": 8.4, "c": 10.4, "g": 0.6},
         {"n": "Banana", "def": 100, "unit": "g", "kcal": 95.2, "p": 1.2, "c": 21.7, "g": 0.4},
         {"n": "Biscotti con gocce di cioccolato", "def": 30, "unit": "g", "kcal": 147.7, "p": 1.9, "c": 18.1, "g": 8.0},
-        {"n": "Coco Pops", "def": 40, "unit": "g", "kcal": 155.6, "p": 1.8, "c": 33.6, "g": 1.0},
+        {"n": "Coco Pops", "def": 55, "unit": "g", "kcal": 214.0, "p": 2.5, "c": 46.2, "g": 1.4},
         {"n": "Latte d'avena (Lidl, senza zuccheri)", "def": 200, "unit": "ml", "kcal": 82.0, "p": 1.2, "c": 12.0, "g": 3.0}]},
       {"id":"pranzo","label":"Pranzo","variante":"L","nome":"Pasta con tonno e pomodorini","ingredienti":[
-        {"n": "Pasta di riso o mais (peso a crudo)", "def": 100, "unit": "g", "kcal": 356.0, "p": 7.2, "c": 79.0, "g": 1.5},
+        {"n": "Pasta di riso o mais (peso a crudo)", "def": 120, "unit": "g", "kcal": 427.2, "p": 8.6, "c": 94.8, "g": 1.8},
         {"n": "Tonno al naturale sgocciolato", "def": 100, "unit": "g", "kcal": 103.0, "p": 23.5, "c": 0.0, "g": 0.8},
         {"n": "Pomodori maturi", "def": 120, "unit": "g", "kcal": 23.6, "p": 0.8, "c": 4.4, "g": 0.4},
         {"n": "Olio EVO", "def": 16, "unit": "g", "kcal": 143.8, "p": 0.0, "c": 0.0, "g": 16.0}]},
@@ -4297,20 +4330,20 @@ const ALIM_GIORNI = [
         {"n": "Yogurt senza lattosio", "def": 200, "unit": "g", "kcal": 84.0, "p": 8.4, "c": 10.4, "g": 0.6},
         {"n": "Kiwi", "def": 130, "unit": "g", "kcal": 75.4, "p": 1.4, "c": 15.6, "g": 0.7}]},
       {"id":"cena","label":"Cena","variante":"L","nome":"Riso con tacchino, patate e carote","ingredienti":[
-        {"n": "Riso (peso a crudo)", "def": 35, "unit": "g", "kcal": 122.8, "p": 2.3, "c": 27.6, "g": 0.2},
+        {"n": "Riso (peso a crudo)", "def": 55, "unit": "g", "kcal": 193.0, "p": 3.6, "c": 43.4, "g": 0.3},
         {"n": "Fesa di tacchino", "def": 150, "unit": "g", "kcal": 160.5, "p": 36.0, "c": 0.0, "g": 1.8},
         {"n": "Patate", "def": 80, "unit": "g", "kcal": 61.8, "p": 1.6, "c": 13.9, "g": 0.1},
         {"n": "Carote", "def": 100, "unit": "g", "kcal": 35.0, "p": 1.1, "c": 7.6, "g": 0.2},
         {"n": "Olio EVO", "def": 22, "unit": "g", "kcal": 197.8, "p": 0.0, "c": 0.0, "g": 22.0}]}]},
   {"id":"alim-sg-ven","giornoSettimana":"venerdì","lettera":"M","cardSub":"Senza gonfiore (venerdì) · Cena: Riso con nasello, carote e patate · Pranzo: Pasta con pomodorini e mozzarella proteica","pasti":[
       {"id":"colazione","label":"Colazione","variante":"M","nome":"Pane tostato con prosciutto cotto, yogurt e banana","ingredienti":[
-        {"n": "Pane bianco in cassetta (Jaus)", "def": 60, "unit": "g", "kcal": 151.2, "p": 4.9, "c": 28.2, "g": 1.7},
+        {"n": "Pane bianco in cassetta (Jaus)", "def": 80, "unit": "g", "kcal": 201.6, "p": 6.5, "c": 37.6, "g": 2.3},
         {"n": "Prosciutto cotto magro", "def": 45, "unit": "g", "kcal": 48.1, "p": 8.9, "c": 0.4, "g": 1.4},
         {"n": "Yogurt senza lattosio", "def": 150, "unit": "g", "kcal": 63.0, "p": 6.3, "c": 7.8, "g": 0.4},
         {"n": "Marmellata di albicocche light (Hero)", "def": 20, "unit": "g", "kcal": 9.4, "p": 0.2, "c": 2.5, "g": 0.0},
-        {"n": "Banana", "def": 100, "unit": "g", "kcal": 95.2, "p": 1.2, "c": 21.7, "g": 0.4}]},
+        {"n": "Banana", "def": 120, "unit": "g", "kcal": 114.2, "p": 1.4, "c": 26.0, "g": 0.5}]},
       {"id":"pranzo","label":"Pranzo","variante":"M","nome":"Pasta con pomodorini e mozzarella proteica","ingredienti":[
-        {"n": "Pasta di riso o mais (peso a crudo)", "def": 105, "unit": "g", "kcal": 373.8, "p": 7.6, "c": 83.0, "g": 1.6},
+        {"n": "Pasta di riso o mais (peso a crudo)", "def": 125, "unit": "g", "kcal": 445.0, "p": 9.0, "c": 98.8, "g": 1.9},
         {"n": "Pomodorini", "def": 120, "unit": "g", "kcal": 22.6, "p": 1.1, "c": 4.4, "g": 0.2},
         {"n": "Mozzarella proteica", "def": 100, "unit": "g", "kcal": 159.7, "p": 20.0, "c": 2.1, "g": 6.5},
         {"n": "Parmigiano Reggiano", "def": 10, "unit": "g", "kcal": 39.3, "p": 3.3, "c": 0.0, "g": 2.7},
@@ -4320,7 +4353,7 @@ const ALIM_GIORNI = [
         {"n": "Prosciutto cotto magro", "def": 30, "unit": "g", "kcal": 32.1, "p": 5.9, "c": 0.3, "g": 0.9},
         {"n": "Arancia", "def": 130, "unit": "g", "kcal": 58.5, "p": 1.2, "c": 12.3, "g": 0.3}]},
       {"id":"cena","label":"Cena","variante":"M","nome":"Riso con nasello, carote e patate","ingredienti":[
-        {"n": "Riso (peso a crudo)", "def": 35, "unit": "g", "kcal": 122.8, "p": 2.3, "c": 27.6, "g": 0.2},
+        {"n": "Riso (peso a crudo)", "def": 55, "unit": "g", "kcal": 193.0, "p": 3.6, "c": 43.4, "g": 0.3},
         {"n": "Nasello (anche surgelato)", "def": 220, "unit": "g", "kcal": 156.2, "p": 35.2, "c": 0.0, "g": 1.8},
         {"n": "Carote", "def": 100, "unit": "g", "kcal": 35.0, "p": 1.1, "c": 7.6, "g": 0.2},
         {"n": "Patate", "def": 80, "unit": "g", "kcal": 61.8, "p": 1.6, "c": 13.9, "g": 0.1},
@@ -5009,9 +5042,9 @@ function renderProfiloAlimentazione(){
   closeAllOverlays();
   setTimerBarVisible(false);
   const macros = [
-    { n:'Proteine',    g:100, kcal:400, pct:'~21%' },
-    { n:'Grassi',      g:60,  kcal:540, pct:'~28%' },
-    { n:'Carboidrati', g:240, kcal:960, pct:'~51%' },
+    { n:'Proteine',    g:100, kcal:400,  pct:'~19%', nota:'2 g/kg' },
+    { n:'Grassi',      g:58,  kcal:522,  pct:'25%' },
+    { n:'Carboidrati', g:295, kcal:1180, pct:'~56%', nota:'6 g/kg' },
   ];
   const integratori = [
     { n:'Creatina monoidrato', uso:'Forza e crescita muscolare — tra i più supportati dalla ricerca scientifica.', nota:'3-5 g/giorno, qualsiasi orario, tutti i giorni (anche nei giorni di riposo).' },
@@ -5037,14 +5070,19 @@ function renderProfiloAlimentazione(){
       <div class="section-label">Fabbisogno calorico</div>
       <div class="profilo-card">
         <div class="profilo-row"><span class="pr-label">BMR (metabolismo basale)<span class="pr-sub" style="margin-top:1px;">Formula di Mifflin-St Jeor</span></span><span class="pr-val">~1215 kcal</span></div>
-        <div class="profilo-row"><span class="pr-label">TDEE (fabbisogno totale medio)<span class="pr-sub" style="margin-top:1px;">BMR × NEAT (1,2) + allenamento</span></span><span class="pr-val">~1690 kcal</span></div>
-        <div class="profilo-row"><span class="pr-label">Target calorico giornaliero<span class="pr-sub" style="margin-top:1px;">TDEE + surplus ~10-12%</span></span><span class="pr-val" style="color:var(--accent);">~1900 kcal</span></div>
+        <div class="profilo-row"><span class="pr-label">TDEE (fabbisogno totale medio)<span class="pr-sub" style="margin-top:1px;">Stima aggiornata al 30 novembre 2026 (con 4 allenamenti/sett.)</span></span><span class="pr-val">~1950 kcal</span></div>
+        <div class="profilo-row"><span class="pr-label">Target calorico giornaliero<span class="pr-sub" style="margin-top:1px;">Aggiornato il 30 novembre 2026 · circa +150 kcal sopra il fabbisogno stimato</span></span><span class="pr-val" style="color:var(--accent);">~2100 kcal</span></div>
       </div>
       <div class="section-label">Macronutrienti</div>
       <div class="profilo-card">
         ${macros.map(m=>`
-          <div class="profilo-row"><span class="pr-label">${m.n}</span><span class="pr-val">${m.g} g<span class="pr-sub">${m.kcal} kcal · ${m.pct}</span></span></div>
+          <div class="profilo-row"><span class="pr-label">${m.n}</span><span class="pr-val">${m.g} g<span class="pr-sub">${m.kcal} kcal · ${m.pct}${m.nota ? ' · '+m.nota : ''}</span></span></div>
         `).join('')}
+      </div>
+      <div class="section-label">Fibre e acqua</div>
+      <div class="profilo-card">
+        <div class="profilo-row"><span class="pr-label">Fibre</span><span class="pr-val">25-30 g al giorno</span></div>
+        <div class="profilo-row"><span class="pr-label">Acqua</span><span class="pr-val">circa 1,7 L al giorno<span class="pr-sub">più mezzo litro intorno all'allenamento (indicazione pratica)</span></span></div>
       </div>
       <div class="section-label">Micronutrienti da tenere d'occhio</div>
       <div class="micronutrienti-chips">
@@ -5427,33 +5465,33 @@ const ALIM_OPZIONI_EXTRA_MANUALI = {
 };
 const ALIM_PREPARAZIONI = {
  "Pane tostato con prosciutto cotto, yogurt e banana": [
-  "Tosta 60 g di pane in cassetta in tostapane o in padella antiaderente, senza olio, e farcisci con 45 g di prosciutto cotto magro.",
-  "Taglia la banana (100 g) a rondelle e mettila in una ciotola con lo yogurt senza lattosio (150 g).",
+  "Tosta 80 g di pane in cassetta in tostapane o in padella antiaderente, senza olio, e farcisci con 45 g di prosciutto cotto magro.",
+  "Taglia la banana (120 g) a rondelle e mettila in una ciotola con lo yogurt senza lattosio (150 g).",
   "Condisci lo yogurt con la marmellata di albicocche (20 g).",
   "Mangia lentamente, il pane e la ciotola insieme."
  ],
  "Yogurt, banana, biscotti e Coco Pops con latte": [
   "Taglia la banana (100 g) a rondelle e mettila in una ciotola con lo yogurt senza lattosio (200 g).",
   "Sbriciola sopra i biscotti con gocce di cioccolato (30 g).",
-  "In una tazza a parte versa i Coco Pops (40 g) e coprili con il latte d'avena (200 ml).",
+  "In una tazza a parte versa i Coco Pops (55 g) e coprili con il latte d'avena (200 ml).",
   "Mangia la ciotola e la tazza insieme."
  ],
  "Pasta con tonno e pomodorini": [
-  "Metti sul fuoco una pentola con acqua salata e, appena bolle, butta la pasta di riso o mais (100 g): cuoce in circa 8-10 minuti (assaggia 1-2 minuti prima, scuoce facilmente).",
+  "Metti sul fuoco una pentola con acqua salata e, appena bolle, butta la pasta di riso o mais (120 g): cuoce in circa 8-10 minuti (assaggia 1-2 minuti prima, scuoce facilmente).",
   "Nel frattempo scalda metà dell'olio (8 g) in una padella a fuoco medio, unisci i pomodori (120 g) a pezzetti e cuoci con il coperchio socchiuso 6-7 minuti, finché sono morbidi.",
   "Aggiungi il tonno (100 g) sgocciolato e sminuzzato, aggiusta di sale e pepe e lascia insaporire 2 minuti.",
   "Scola la pasta conservando un mestolo di acqua di cottura, versala nella padella e manteca 1 minuto, aggiungendo un po' di acqua di cottura.",
   "Condisci con il resto dell'olio a crudo e il basilico."
  ],
  "Pasta con pomodorini e mozzarella proteica": [
-  "Cuoci la pasta di riso o mais (105 g) in acqua salata per il tempo indicato sulla confezione; scolala conservando un mestolo di acqua di cottura.",
+  "Cuoci la pasta di riso o mais (125 g) in acqua salata per il tempo indicato sulla confezione; scolala conservando un mestolo di acqua di cottura.",
   "Nel frattempo scalda l'olio in una padella e rosola i pomodorini (120 g) tagliati a metà per 4-5 minuti, finché sono ben morbidi.",
   "Taglia la mozzarella proteica (100 g) a cubetti.",
   "Versa la pasta nella padella con i pomodorini. Spegni il fuoco, aggiungi la mozzarella e mescola in fretta; se serve, unisci un goccio di acqua di cottura.",
   "Impiatta e completa con il parmigiano (10 g), sale e pepe."
  ],
  "Pasta con pomodori e straccetti di tacchino": [
-  "Metti sul fuoco l'acqua salata e cuoci la pasta di riso o mais (95 g) per il tempo indicato sulla confezione.",
+  "Metti sul fuoco l'acqua salata e cuoci la pasta di riso o mais (115 g) per il tempo indicato sulla confezione.",
   "Nel frattempo taglia il tacchino (120 g) a striscioline e cuocilo in padella antiaderente con un goccio d'acqua, a fuoco medio, 5-6 minuti, finché è ben cotto. Toglilo dalla padella.",
   "Nella stessa padella scalda metà dell'olio e cuoci i pomodori (120 g) a pezzetti con il coperchio, 6-7 minuti, con sale e basilico.",
   "Scola la pasta conservando un mestolo di acqua di cottura, versala nella padella con i pomodori, aggiungi il tacchino e manteca 1 minuto.",
@@ -5467,31 +5505,31 @@ const ALIM_PREPARAZIONI = {
   "Servi con 40 g di pane in cassetta, se vuoi leggermente tostato. Le quantità sono per una porzione."
  ],
  "Riso con tacchino, pomodori e patate": [
-  "Taglia le patate (130 g) a cubetti piccoli (1 cm): cuociono in circa 10 minuti. Mettile a bollire in acqua salata e, dopo 3 minuti, aggiungi il riso (85 g): cuoce nella stessa pentola per il tempo indicato sulla confezione.",
+  "Taglia le patate (130 g) a cubetti piccoli (1 cm): cuociono in circa 10 minuti. Mettile a bollire in acqua salata e, dopo 3 minuti, aggiungi il riso (105 g): cuoce nella stessa pentola per il tempo indicato sulla confezione.",
   "Nel frattempo cuoci la fesa di tacchino (150 g) a pezzetti in padella antiaderente con un goccio d'acqua, a fuoco medio, 5-6 minuti. Aggiungi i pomodori (120 g) a pezzetti e cuoci altri 4-5 minuti con il coperchio.",
   "Scola riso e patate, unisci il tacchino con i pomodori e condisci con l'olio extravergine (18 g) a crudo."
  ],
  "Pasta con pollo, patate e pomodori": [
-  "Taglia le patate (120 g) a cubetti piccoli (1 cm) e mettile a bollire in acqua salata; dopo 3 minuti aggiungi la pasta di riso o mais (85 g): cuoce nella stessa pentola per il tempo indicato sulla confezione.",
+  "Taglia le patate (120 g) a cubetti piccoli (1 cm) e mettile a bollire in acqua salata; dopo 3 minuti aggiungi la pasta di riso o mais (105 g): cuoce nella stessa pentola per il tempo indicato sulla confezione.",
   "Nel frattempo taglia il pollo (150 g) a striscioline e cuocilo in padella antiaderente con un goccio d'acqua, con il coperchio, 6-8 minuti. Aggiungi i pomodori (120 g) a pezzetti e cuoci altri 4-5 minuti.",
   "Scola pasta e patate, unisci il pollo con i pomodori e condisci con l'olio extravergine (18 g) a crudo."
  ],
  "Riso con nasello, carote e patate": [
   "Taglia le carote (100 g) e le patate (100 g martedì, 80 g venerdì) a pezzetti e cuocile a vapore o lessale 15 minuti, finché sono morbide.",
   "Cuoci il nasello (220 g, anche surgelato) a vapore per 8-10 minuti, oppure in padella con il coperchio e 3 cucchiai d'acqua (3-4 minuti in più se surgelato). Il pesce deve risultare bianco e sfaldarsi.",
-  "Lessa il riso (35 g) in acqua salata per il tempo indicato sulla confezione e scolalo.",
+  "Lessa il riso (55 g) in acqua salata per il tempo indicato sulla confezione e scolalo.",
   "Impiatta tutto insieme e condisci con l'olio extravergine (26 g martedì, 24 g venerdì) a crudo."
  ],
  "Riso con pollo, zucchine e patate": [
   "Taglia le patate (90 g) a cubetti e le zucchine (100 g) a rondelle; lessale 10-12 minuti, finché sono morbide.",
   "Cuoci il pollo (170 g) a fettine in padella antiaderente con un goccio d'acqua e il coperchio, 4-5 minuti per lato, finché non è più rosa all'interno.",
-  "Lessa il riso (35 g) in acqua salata per il tempo indicato sulla confezione e scolalo.",
+  "Lessa il riso (55 g) in acqua salata per il tempo indicato sulla confezione e scolalo.",
   "Mescola riso, verdure e pollo a pezzetti e condisci con l'olio extravergine (22 g) a crudo."
  ],
  "Riso con tacchino, patate e carote": [
   "Taglia le patate (80 g) e le carote (100 g) a pezzetti e lessale in acqua leggermente salata 15 minuti, o cuocile a vapore, finché sono morbide.",
   "Cuoci il tacchino (150 g) a pezzetti in padella antiaderente con un goccio d'acqua, 8-10 minuti, finché è ben cotto.",
-  "Lessa il riso (35 g) in acqua salata per il tempo indicato sulla confezione e scolalo.",
+  "Lessa il riso (55 g) in acqua salata per il tempo indicato sulla confezione e scolalo.",
   "Mescola riso, verdure e tacchino e condisci con l'olio extravergine (22 g) a crudo."
  ],
  "Pane in cassetta con marmellata, yogurt e kiwi": [
@@ -8813,7 +8851,10 @@ function fmtDayMonth(iso){
    modalità "modifica": i campi vengono precompilati con i valori già salvati
    e il salvataggio aggiorna quella stessa rilevazione (stessa chiave) invece
    di crearne una nuova — così non si generano duplicati in Storico misure. */
-async function renderMisure(editEntry){
+async function renderMisure(editEntry, mode){
+  mode = mode || 'circ';
+  const modeKeys = misureKeysOf(mode);
+  const isPeso = mode==='peso';
   state.screen = 'misure';
   closeAllOverlays();
   setTimerBarVisible(false);
@@ -8823,13 +8864,13 @@ async function renderMisure(editEntry){
   app.innerHTML = `
     <div class="topbar">
       <button class="back" id="btnBack">${ICO.back}</button>
-      <div class="titles"><h1>${isEdit ? 'Modifica misure' : 'Misure'}</h1><div class="eyebrow" style="margin-top:3px;">${isEdit ? 'Stai modificando una rilevazione già salvata' : 'Circonferenze e peso'}</div></div>
+      <div class="titles"><h1>${isEdit ? (isPeso ? 'Modifica peso' : 'Modifica circonferenze') : (isPeso ? 'Peso' : 'Circonferenze')}</h1><div class="eyebrow" style="margin-top:3px;">${isEdit ? 'Stai modificando una rilevazione già salvata' : (isPeso ? 'Peso corporeo' : 'Misure del corpo')}</div></div>
     </div>
     <div class="wrap">
       <div class="date-bar">
         <div><label>Data rilevazione</label><input type="date" id="misureDate" value="${isEdit ? editEntry.date : today}"></div>
       </div>
-      ${MISURE_GROUPS.map(g=>`
+      ${MISURE_GROUPS.filter(g=>g.keys.every(k=>modeKeys.includes(k))).map(g=>`
         <div class="misure-group-label">${g.label} (${g.unit})</div>
         <div class="measure-grid">
           ${g.keys.map(k=>`
@@ -8838,7 +8879,7 @@ async function renderMisure(editEntry){
                 <label>${MISURE_LABELS[k]}</label>
               </div>
               <div class="mf-row">
-                <input type="number" inputmode="decimal" step="${g.unit==='%'?'0.1':'0.5'}" placeholder="0" id="mf-${k}" value="${isEdit && editEntry.values[k]!==undefined ? editEntry.values[k] : ''}">
+                <input type="number" inputmode="decimal" step="${g.unit==='kg' || g.unit==='%' ? '0.1' : '0.5'}" placeholder="0" id="mf-${k}" value="${isEdit && editEntry.values[k]!==undefined ? editEntry.values[k] : ''}">
                 <span class="mf-unit">${g.unit}</span>
               </div>
               <div class="mf-tip" id="tip-${k}">${MISURE_FIELD_TIPS[k]||''}</div>
@@ -8846,7 +8887,7 @@ async function renderMisure(editEntry){
           `).join('')}
         </div>
       `).join('')}
-      <button class="cta" id="btnSaveMisure">${isEdit ? 'Salva modifiche' : 'Salva misure'}</button>
+      <button class="cta" id="btnSaveMisure">${isEdit ? 'Salva modifiche' : (isPeso ? 'Salva peso' : 'Salva circonferenze')}</button>
     </div>
   `;
   document.getElementById('btnBack').onclick = goBack;
@@ -8854,28 +8895,38 @@ async function renderMisure(editEntry){
     const date = document.getElementById('misureDate').value || today;
     const values = {};
     let hasAny = false;
-    MISURE_ORDER.forEach(k=>{
-      const v = document.getElementById(`mf-${k}`).value;
+    modeKeys.forEach(k=>{
+      const el = document.getElementById(`mf-${k}`);
+      const v = el ? el.value : '';
       if(v !== ''){ values[k] = v; hasAny = true; }
     });
-    if(!hasAny){ showToast('Inserisci almeno una misura'); return; }
+    if(!hasAny){ showToast(isPeso ? 'Inserisci il peso' : 'Inserisci almeno una misura'); return; }
+    /* Modifica di una vecchia rilevazione mista: la parte dell'altro tipo
+       (es. il peso mentre modifichi le circonferenze) resta com'e'. */
+    if(isEdit && editEntry.values){
+      Object.keys(editEntry.values).forEach(k=>{
+        if(!modeKeys.includes(k) && editEntry.values[k]!==undefined && editEntry.values[k]!=='') values[k] = editEntry.values[k];
+      });
+    }
     try{
       await saveMeasureEntry(date, values, isEdit ? editEntry.key : undefined);
     }catch(e){ showToast('Errore salvataggio — riprova'); return; }
-    showToast(isEdit ? 'Misure aggiornate ✓' : 'Misure salvate ✓');
+    showToast(isEdit ? (isPeso ? 'Peso aggiornato ✓' : 'Circonferenze aggiornate ✓') : (isPeso ? 'Peso salvato ✓' : 'Circonferenze salvate ✓'));
     goBack();
   };
 }
-async function refreshMisureList(){
+async function refreshMisureList(mode){
+  mode = mode || 'circ';
   const listEl = document.getElementById('misureList');
   if(!listEl) return;
-  const entries = await listMeasureEntries();
+  const modeKeys = misureKeysOf(mode);
+  const entries = (await listMeasureEntries()).filter(e=>misureHasMode(e, mode));
   if(!entries.length){
-    listEl.innerHTML = `<div class="cron-empty">Nessuna misura registrata finora.</div>`;
+    listEl.innerHTML = `<div class="cron-empty">${mode==='peso' ? 'Nessun peso registrato finora.' : 'Nessuna circonferenza registrata finora.'}</div>`;
     return;
   }
   listEl.innerHTML = entries.map(e=>{
-    const parts = MISURE_ORDER.filter(k=>e.values[k]!==undefined && e.values[k]!=='').map(k=>`${MISURE_LABELS[k]} ${e.values[k]}${MISURE_UNITS[k]}`);
+    const parts = modeKeys.filter(k=>e.values[k]!==undefined && e.values[k]!=='').map(k=>`${MISURE_LABELS[k]} ${e.values[k]}${MISURE_UNITS[k]}`);
     return `
       <div class="swipe-wrap" data-key="${e.key}">
         <div class="swipe-action-bg">${ICO.trash}<span>Elimina</span></div>
@@ -8897,7 +8948,7 @@ async function refreshMisureList(){
   const openEdit = (key)=>{
     const entry = entries.find(en=>en.key===key);
     if(!entry){ showToast('Rilevazione non trovata'); return; }
-    renderMisure(entry);
+    renderMisure(entry, mode);
   };
   listEl.querySelectorAll('.measure-row').forEach(row=>{
     row.addEventListener('click', ()=> openEdit(row.dataset.key));
@@ -8906,11 +8957,20 @@ async function refreshMisureList(){
     btn.addEventListener('click', (e)=>{ e.stopPropagation(); openEdit(btn.dataset.key); });
   });
   const doDelete = (key)=>{
-    showConfirm('Eliminare questa rilevazione di misure? L\'operazione non può essere annullata.', async ()=>{
+    showConfirm(mode==='peso' ? 'Eliminare questo peso? L\'operazione non può essere annullata.' : 'Eliminare questa rilevazione di circonferenze? L\'operazione non può essere annullata.', async ()=>{
       try{
-        await deleteMeasureEntry(key);
+        /* Rilevazione mista (vecchia): si elimina solo la parte di questo
+           tipo; se resta l'altra parte, la rilevazione viene riscritta. */
+        const entry = entries.find(en=>en.key===key);
+        const otherKeys = entry && entry.values ? Object.keys(entry.values).filter(k=>!modeKeys.includes(k) && entry.values[k]!==undefined && entry.values[k]!=='') : [];
+        if(entry && otherKeys.length){
+          const rest = {}; otherKeys.forEach(k=>{ rest[k] = entry.values[k]; });
+          await saveMeasureEntry(entry.date, rest, key);
+        } else {
+          await deleteMeasureEntry(key);
+        }
         showToast('Rilevazione eliminata');
-        await refreshMisureList();
+        await refreshMisureList(mode);
       }catch(e){ showToast('Errore — impossibile eliminare, riprova'); }
     });
   };
@@ -8947,7 +9007,27 @@ async function startNewWorkout(giornoId){
   // sempre diretti, e quegli slot restano "in sospeso" finché non si
   // sceglie durante l'allenamento stesso (vedi blankLog/renderPendingCard).
   const proceed = ()=> beginBlankWorkout(giornoId, giorno, pastLogs, {}, altriLogs);
+  /* Sessione di oggi iniziata ma non finita (es. l'app si è chiusa a metà
+     allenamento): prima di tutto si propone di continuarla da dove eri
+     rimasta, con i valori dell'ultima volta per gli esercizi ancora da fare.
+     Solo se rifiuti si passa alla domanda di prima (ricomincia/duplica). */
+  const incompleta = !!todaySession && (todaySession.log.inCorso === true || sessioneIncompleta(todaySession.log));
+  if(incompleta){
+    showConfirm(
+      'Hai un allenamento di oggi iniziato ma non finito. Vuoi continuarlo da dove eri rimasta?',
+      ()=> openExistingSession(giornoId, todaySession.sessionId, { returnTo:'cicli' }),
+      'Continua',
+      'Ricomincia',
+      ()=> chiediRicominciaOggi()
+    );
+    return;
+  }
   if(todaySession){
+    chiediRicominciaOggi();
+    return;
+  }
+  proceed();
+  function chiediRicominciaOggi(){
     showConfirm(
       'Hai già registrato un allenamento di questo tipo oggi. Sei sicura di voler ricominciare lo stesso allenamento nello stesso giorno?',
       ()=>{
@@ -8967,9 +9047,19 @@ async function startNewWorkout(giornoId){
       'Sì',
       'No'
     );
-    return;
   }
-  proceed();
+}
+/* Una sessione e' "iniziata ma non finita" se ha almeno una serie fatta e
+   almeno una serie ancora da fare (o una scelta di variante in sospeso). */
+function sessioneIncompleta(log){
+  if(!log || !log.esercizi) return false;
+  let fatte = 0, daFare = 0;
+  Object.keys(log.esercizi).forEach(k=>{
+    const e = log.esercizi[k];
+    if(e && e.pending){ daFare++; return; }
+    ((e && e.sets) || []).forEach(r=>{ if(r && r.done) fatte++; else daFare++; });
+  });
+  return fatte > 0 && daFare > 0;
 }
 function beginBlankWorkout(giornoId, giorno, pastLogs, scelte, altriLogs){
   state.giornoId = giornoId;
@@ -8983,12 +9073,12 @@ function beginBlankWorkout(giornoId, giorno, pastLogs, scelte, altriLogs){
   state.screen = 'workout';
   renderWorkout();
 }
-async function openExistingSession(giornoId, sessionId){
+async function openExistingSession(giornoId, sessionId, opts){
   state.giornoId = giornoId;
   state.sessionId = sessionId;
-  state.returnTo = 'cronologia';
+  state.returnTo = (opts && opts.returnTo) || 'cronologia';
   state.suggestions = {};
-  state.pastLogs = []; // qui non si ricalcolano suggerimenti: vedi resolvePendingChoice
+  state.pastLogs = [];
   state.altriLogs = [];
   try{
     const res = await window.storage.get(logKey(giornoId, sessionId), false);
@@ -8999,6 +9089,22 @@ async function openExistingSession(giornoId, sessionId){
   if(!state.log){
     state.log = giorno ? blankLog(giorno, {}) : { date:todayLocalISO(), giornoId, giornoLabel:'', giornoMeta:'', cicloId:null, esercizi:{} };
   }
+  /* Valori dell'ultima volta (25 novembre 2026): riaprendo una sessione già
+     salvata -- per esempio una bozza lasciata a metà perché l'app si è chiusa
+     durante l'allenamento -- gli esercizi non ancora fatti devono mostrare
+     come riferimento kg/ripetizioni/RPE dell'ultima volta, come in una
+     sessione nuova, e non "0". Si cerca, per ogni esercizio, l'ultima volta
+     in sessioni PRECEDENTI alla data di questa (mai la sessione stessa), nello
+     stesso giorno di scheda e, se manca, in qualunque altra scheda. Restano
+     solo placeholder grigi: non scrivono mai nulla nei campi. */
+  try{
+    const [sessioni, tutte] = await Promise.all([listSessionsDetailed(giornoId), listAllSessionsDetailed()]);
+    const dataLog = state.log.date || todayLocalISO();
+    const prefGiorno = `log-v2-${giornoId}-`;
+    state.pastLogs = sessioni.filter(s=> s.sessionId!==sessionId && s.date < dataLog).map(s=>s.log);
+    state.altriLogs = tutte.filter(s=> !s.key.startsWith(prefGiorno) && s.date < dataLog).map(s=>s.log);
+    state.suggestions = buildSuggestions(state.log, state.pastLogs, state.altriLogs);
+  }catch(e){}
   state.screen = 'workout';
   renderWorkout();
 }
@@ -9104,6 +9210,7 @@ function renderWorkout(){
   `;
   document.getElementById('btnBack').onclick = ()=>{ state.returnTo==='cronologia' ? renderCronologia() : renderGiorniOfCiclo(state.cicloId); };
   document.getElementById('btnSaveManual').onclick = async ()=>{
+    state.log.inCorso = false; // salvata: non verra' piu' ripresa in automatico
     await saveLog(true, isEditingHistory ? 'Modifiche salvate ✓' : 'Sessione salvata ✓');
     /* Salva sempre sulla stessa chiave (giornoId+sessionId): non crea mai un
        duplicato, aggiorna la sessione esistente. Le statistiche, che rileggono
@@ -9154,7 +9261,7 @@ function exNameBtnHtml(id, name){
 /* Etichetta breve mostrata in cima alla card "in sospeso" per ciascun
    gruppo di esercizi a scelta — se un gruppo futuro non è in questa mappa,
    si ripiega sui nomi delle singole opzioni uniti da "/". */
-const GRUPPO_LABEL = { 'lp-gp':'Glute Press / Leg press 45°', 'hip-thrust':'Hip Thrust', 'affondi-bulgari':'Affondi bulgari', 'rdl':'Stacco rumeno (RDL)', 'squat':'Hack squat / Squat al multipower', 'calf':'Calf raises (manubri / multipower)', 'nov26-calf':'Calf raises (manubri / multipower)', 'nov26-squat':'Hack squat / Squat al multipower', 'nov26-hip-thrust':'Hip Thrust', 'nov26-affondi-bulgari':'Affondi bulgari', 'nov26-accosciata-g3':'Reverse Lunge / Step-up', 'nov26-accorciamento-iso':'Kickback al cavo / Pendulum', 'nov26-push':'Push-up / Panca piana al multipower' };
+const GRUPPO_LABEL = { 'lp-gp':'Glute Press / Leg press 45°', 'hip-thrust':'Hip Thrust', 'affondi-bulgari':'Affondi bulgari', 'rdl':'Stacco rumeno (RDL)', 'squat':'Hack squat / Squat al multipower', 'calf':'Calf raises (manubri / multipower)', 'nov26-calf':'Calf raises (manubri / multipower)', 'nov26-squat':'Hack squat / Squat al multipower', 'nov26-hip-thrust':'Hip Thrust', 'nov26-affondi-bulgari':'Affondi bulgari', 'nov26-accosciata-g3':'Reverse Lunge / Step-up', 'nov26-accorciamento-iso':'Kickback al cavo / Pendulum', 'nov26-push':'Push-up / Panca piana al multipower', 'nov26-rdl':'Stacco rumeno (RDL) manubri / bilanciere / multipower / GluteBuilder' };
 /* Card mostrata al posto dell'esercizio per uno slot "in sospeso" (scelta di
    gruppo non ancora fatta, vedi pendingKey/blankLog): elenca le opzioni
    disponibili per QUEL gruppo, lette dalla scheda live del giorno corrente
@@ -10199,8 +10306,9 @@ async function renderCronologia(){
     </div>
     <div class="wrap">
       <div class="tab-row">
-        <button class="tab-btn ${storicoTab==='allenamenti'?'active':''}" data-tab="allenamenti">Storico allenamenti</button>
-        <button class="tab-btn ${storicoTab==='misure'?'active':''}" data-tab="misure">Storico misure</button>
+        <button class="tab-btn ${storicoTab==='allenamenti'?'active':''}" data-tab="allenamenti">Allenamenti</button>
+        <button class="tab-btn ${storicoTab==='misure'?'active':''}" data-tab="misure">Circonferenze</button>
+        <button class="tab-btn ${storicoTab==='peso'?'active':''}" data-tab="peso">Peso</button>
       </div>
       <div class="swipe-hint">Scorri una voce verso sinistra per eliminarla</div>
       <div id="storicoBody"><div class="stat-empty" style="text-align:center;padding:40px 0;">Caricamento…</div></div>
@@ -10224,7 +10332,7 @@ async function renderStoricoBody(){
     await refreshCronologia();
   } else {
     body.innerHTML = `<div id="misureList"><div class="stat-empty" style="text-align:center;padding:40px 0;">Caricamento…</div></div>`;
-    await refreshMisureList();
+    await refreshMisureList(storicoTab==='peso' ? 'peso' : 'circ');
   }
 }
 async function refreshCronologia(){
@@ -10309,11 +10417,41 @@ async function refreshCronologia(){
   });
 }
 /* ============== INIT / SESSIONE ============== */
+/* Ripresa automatica (25 novembre 2026): se l'app si e' chiusa durante un
+   allenamento e la sessione non e' stata salvata con "Salva sessione"
+   (log.inCorso === true), alla riapertura si torna direttamente li', con
+   i kg/ripetizioni gia' scritti e, per gli esercizi non ancora fatti, i valori
+   dell'ultima volta come riferimento (vedi openExistingSession). Solo sessioni
+   iniziate nelle ultime 12 ore, una volta sola per apertura dell'app. */
+let riprendiGiaTentato = false;
+async function riprendiAllenamentoInCorso(){
+  if(riprendiGiaTentato) return;
+  riprendiGiaTentato = true;
+  try{
+    const tutte = await listAllSessionsDetailed();
+    const ora = Date.now();
+    const cand = tutte
+      .filter(s=> s && s.log && s.log.inCorso === true && s.log.giornoId && giornoById(s.log.giornoId))
+      .map(s=>{
+        const prefisso = `log-v2-${s.log.giornoId}-`;
+        const sid = s.key.startsWith(prefisso) ? s.key.slice(prefisso.length) : '';
+        const ts = parseInt(String(sid).split('_')[0].slice(1));
+        return { gid:s.log.giornoId, sid, ts };
+      })
+      .filter(c=> c.sid && c.ts && (ora - c.ts) < 12*3600*1000)
+      .sort((a,b)=> b.ts - a.ts);
+    if(!cand.length) return;
+    if(state.screen !== 'home') return; // nel frattempo hai gia' aperto altro
+    await openExistingSession(cand[0].gid, cand[0].sid, { returnTo:'cicli' });
+    showToast('Allenamento ripreso da dove eri rimasta');
+  }catch(e){}
+}
 auth.onAuthStateChanged((user)=>{
   currentUser = user;
   if(user){
     renderHome();
     migrateOldAlimEntriesOnce(); // in background, non blocca il rendering
+    riprendiAllenamentoInCorso();
   }
   else { renderLogin(); }
 });
