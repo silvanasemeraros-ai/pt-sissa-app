@@ -10085,16 +10085,21 @@ async function renderStatsEsercizi(){
       if(items.length) gruppiPicker.push({ g, items });
     });
   });
+  /* Suddivisione in Lower e Upper (dalla meta della giornata: Lower A/B, Upper A/B) */
+  const gruppiLU = ['Lower','Upper'].map(tipo=>({
+    tipo,
+    voci: gruppiPicker.filter(x=>String(x.g.meta||'').startsWith(tipo)).flatMap(x=>x.items.map(e=>({e, g:x.g})))
+  })).filter(x=>x.voci.length);
   const orfaniPicker = Object.values(orphans).filter(o=>{
     const cn = canonicoEsercizio(o.id);
     if(vistiCanon.has(cn)) return false;
     vistiCanon.add(cn); return true;
   });
   document.getElementById('pickerScroll').innerHTML = `
-    ${gruppiPicker.map(({g, items})=>`
+    ${gruppiLU.map(({tipo, voci})=>`
       <div class="picker-group">
-        <div class="picker-group-label">${g.label} · ${g.meta}</div>
-        ${items.map(e=>`
+        <div class="picker-group-label">Esercizi ${tipo}</div>
+        ${voci.map(({e, g})=>`
           <button class="picker-item ${selCanon===canonicoEsercizio(e.id)?'sel':''}" data-exid="${e.id}" data-name="${e.n}" data-gl="${g.label}" data-gm="${g.meta}" data-sc="${e.sc||''}">
             <span>${e.n}</span>${selCanon===canonicoEsercizio(e.id) ? ICO.check : ''}
           </button>
