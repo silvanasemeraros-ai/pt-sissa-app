@@ -2409,6 +2409,295 @@ function renderHome(){
     });
   });
 }
+/* ============== POSTURA E CORE (a casa) ==============
+   Sezione indipendente dai cicli di allenamento: non tocca schede, log o
+   riscaldamento pre-workout. Due routine da fare a casa:
+   - "postura": ogni giorno, circa 20 minuti dopo pranzo (spalle in avanti,
+     testa in avanti, rigidita' tra le scapole e zona lombare per il molto
+     tempo da seduta). Usa roller, mattoncini yoga ed elastici, che restano
+     a casa.
+   - "core": 3 volte a settimana, circa 12 minuti, subito dopo la postura.
+   Le spunte "fatta oggi" si salvano con la chiave postura-v1-AAAA-MM-GG. */
+const POSTURA_ROUTINES = [
+  {
+    id:'postura',
+    titolo:'Routine postura',
+    sub:'Ogni giorno · circa 20 min · dopo pranzo',
+    obiettivoSett:7,
+    intro:"Serve a contrastare le ore passate seduta: apre il petto, scioglie la schiena alta, riallinea testa e collo e rinforza i muscoli che tengono le spalle indietro. Fai gli esercizi nell'ordine, uno dopo l'altro, senza fretta. Se senti un dolore acuto (diverso dal normale fastidio dell'allungamento) fermati; se il dolore persiste, parlane con un medico o un fisioterapista.",
+    esercizi:[
+      { id:'p1', n:'Roller sulla schiena alta', d:'2 min', rec:'nessuno, passa direttamente al prossimo',
+        info:{
+          setup:"Siediti sul tappetino con le ginocchia piegate e il roller dietro di te, appoggiato sotto le scapole (parte alta della schiena, mai sulla zona lombare). Sdraiati all'indietro, incrocia le braccia sul petto o metti le mani dietro la nuca per sostenere la testa. Solleva leggermente il bacino da terra.",
+          esec:"Con i piedi spingi piano e fai scorrere il roller lungo la schiena alta, dal bordo inferiore delle scapole fino a metà della schiena, per circa 60 secondi. Quando trovi un punto rigido fermati 5-10 secondi e lascia andare il peso su quel punto. Poi, per altri 60 secondi, resta fermo sotto le scapole e lascia cadere la schiena all'indietro sopra il roller (estensione toracica, cioè il movimento che apre la parte alta della schiena), con i gomiti stretti davanti.",
+          muscolo:"Muscoli e articolazioni della schiena alta (zona dorsale/toracica): è la zona che si irrigidisce di più stando curve alla scrivania.",
+          resp:"Respira lentamente col naso. Espira (butta fuori l'aria) mentre ti lasci andare all'indietro sul roller: aiuta le costole ad aprirsi e la schiena a cedere.",
+          attenzione:"Non rotolare mai sulla zona lombare (bassa schiena) e non spingere sul collo: tieni sempre le mani dietro la nuca. Il fastidio deve essere sopportabile, mai un dolore acuto.",
+          attrezzatura:"Roller (resta a casa)."
+        }},
+      { id:'p2', n:'Apertura del petto sul mattoncino', d:'3 min', rec:'30 secondi di pausa se serve',
+        info:{
+          setup:"Sdraiati sulla schiena sul tappetino. Metti il mattoncino yoga in orizzontale sotto le scapole (alla base della schiena alta, non sotto la testa), nella posizione più bassa (di taglio, dal lato più stretto verso l'alto). Ginocchia piegate, piedi a terra.",
+          esec:"Allarga le braccia a croce con i palmi verso l'alto (posizione a T). Lascia che il peso delle braccia le porti verso il pavimento e il petto si apra. Resta così per 60 secondi, poi sposta le braccia in alto, sopra la testa, come se facessi la W e poi la Y, 30 secondi per ognuna. Se il mattoncino è troppo intenso, mettilo nella posizione più bassa o toglilo e resta con le braccia aperte sul tappetino.",
+          muscolo:"Pettorali e parte anteriore delle spalle (accorciati dalla postura seduta, sono quelli che tirano le spalle in avanti).",
+          resp:"Inspira dal naso gonfiando le costole ai lati, espira lenta dalla bocca lasciando pesare le braccia. Ogni espirazione deve far scendere un po' di più il petto.",
+          attenzione:"Se senti formicolio alle mani o un pizzicore nella parte anteriore della spalla, abbassa le braccia e diminuisci l'altezza del mattoncino. La zona lombare non deve inarcarsi troppo: tieni i piedi a terra e le ginocchia piegate.",
+          attrezzatura:"Mattoncino yoga e tappetino (restano a casa)."
+        }},
+      { id:'p3', n:'Retrazione del mento (chin tuck)', d:'2 serie da 10 ripetizioni, tenuta 5 secondi', rec:'20 secondi tra le serie',
+        info:{
+          setup:"In piedi con la schiena e la nuca appoggiate a un muro (o da sdraiata sul tappetino, con la testa a terra). Guarda dritto davanti a te, spalle rilassate lontane dalle orecchie.",
+          esec:"Senza abbassare o alzare lo sguardo, porta il mento indietro come se volessi fare un doppio mento, facendo scivolare la testa orizzontalmente all'indietro. Senti la nuca che si allunga e si avvicina al muro. Tieni 5 secondi, poi torna lentamente alla posizione iniziale. 10 ripetizioni.",
+          muscolo:"Muscoli profondi davanti al collo (flessori profondi) che riallineano la testa sopra le spalle e allungano la nuca (muscoli suboccipitali). Serve contro la testa in avanti.",
+          resp:"Respira normalmente col naso durante la tenuta, non trattenere il fiato. Espira mentre porti la testa indietro.",
+          attenzione:"Errore comune: inclinare la testa verso il basso (annuire) invece di farla scorrere all'indietro. Lo sguardo deve restare orizzontale. Se senti tensione dietro la testa è normale, se senti dolore al collo riduci l'ampiezza.",
+          attrezzatura:"Un muro libero o il tappetino."
+        }},
+      { id:'p4', n:'Allungamento collo e trapezio superiore', d:'2 giri da 30 secondi per lato', rec:'nessuno',
+        info:{
+          setup:"Seduta o in piedi, schiena dritta. Appoggia la mano destra sulla sinistra dietro la schiena, oppure afferra il bordo della sedia con la mano destra per tenere giù la spalla destra.",
+          esec:"Inclina lentamente l'orecchio sinistro verso la spalla sinistra, senza alzare la spalla. Se vuoi più intensità, appoggia la mano sinistra sulla testa e lascia che il peso della mano accompagni, senza tirare. Tieni 30 secondi, poi cambia lato. Fai 2 giri per lato.",
+          muscolo:"Trapezio superiore ed elevatore della scapola (i muscoli tra collo e spalla che si tendono quando lavori al computer).",
+          resp:"Respira lentamente col naso; a ogni espirazione lascia andare un po' di tensione e senti la spalla opposta scendere.",
+          attenzione:"Non tirare la testa con forza e non ruotare il collo: il movimento è solo laterale. Fermati se senti formicolio o dolore che scende lungo il braccio.",
+          attrezzatura:"Nessuna."
+        }},
+      { id:'p5', n:'Gatto-cammello', d:'10 ripetizioni lente', rec:'nessuno',
+        info:{
+          setup:"A quattro zampe sul tappetino: mani sotto le spalle, ginocchia sotto le anche, schiena in posizione neutra (né incurvata né inarcata).",
+          esec:"Inspira e lascia scendere la pancia verso il pavimento, apri il petto e guarda leggermente in avanti (cammello). Espira, spingi forte le mani a terra, arrotonda la schiena verso il soffitto e porta il mento al petto (gatto). Muovi la colonna una vertebra alla volta, lentamente: circa 3 secondi per direzione.",
+          muscolo:"Mobilità di tutta la colonna (dorsale e lombare) e muscoli del core in modo dolce.",
+          resp:"Inspira nella fase di apertura (pancia giù), espira nella fase di arrotondamento (schiena su): il respiro guida il movimento.",
+          attenzione:"Errore comune: muovere solo la zona lombare. Cerca di muovere anche la schiena alta, in mezzo alle scapole, spingendo bene le mani a terra.",
+          attrezzatura:"Tappetino."
+        }},
+      { id:'p6', n:'Thread the needle (rotazione del tronco)', d:'8 ripetizioni per lato', rec:'nessuno',
+        info:{
+          setup:"Parti a quattro zampe come nel gatto-cammello. Solleva la mano destra da terra.",
+          esec:"Porta il braccio destro sotto il corpo, dritto verso sinistra, facendo scivolare la spalla destra e la testa a terra (come se infilassi un ago sotto il braccio sinistro). Resta un respiro. Poi riporta il braccio indietro, ruota il tronco e allunga la mano verso il soffitto, aprendo il petto. Torna in posizione. 8 ripetizioni, poi cambia lato.",
+          muscolo:"Rotazione della colonna dorsale e muscoli tra le scapole e la parte posteriore delle spalle.",
+          resp:"Espira mentre infili il braccio sotto, inspira mentre apri verso il soffitto.",
+          attenzione:"Tieni i fianchi fermi sopra le ginocchia: la rotazione viene dalla schiena alta, non dal bacino. Non forzare la spalla a terra se senti tensione.",
+          attrezzatura:"Tappetino."
+        }},
+      { id:'p7', n:'Y-T-W a pancia in giù', d:'2 giri da 8 ripetizioni per ogni lettera', rec:'45 secondi tra un giro e l\'altro',
+        info:{
+          setup:"Sdraiati a pancia in giù sul tappetino, fronte appoggiata sul dorso delle mani o su un asciugamano piegato. Gambe distese, piedi appoggiati a terra.",
+          esec:"Y: braccia distese in alto a Y, pollici verso il soffitto. Solleva le braccia di pochi centimetri da terra stringendo le scapole, tieni 2 secondi e scendi. 8 ripetizioni. T: braccia aperte a T, pollici in alto, stessa spinta delle scapole. W: gomiti piegati a W, porta i gomiti verso i fianchi e stringi le scapole. Poi ripeti il giro.",
+          muscolo:"Trapezio medio e inferiore, romboidi e deltoide posteriore: i muscoli tra le scapole che tengono le spalle indietro e verso il basso. Sono i muscoli più deboli quando le spalle vanno in avanti.",
+          resp:"Espira mentre sollevi le braccia, inspira mentre scendi con controllo. Non trattenere il fiato.",
+          attenzione:"Errore comune: alzare le braccia con il collo (le spalle salgono verso le orecchie) o inarcare la zona lombare. Guarda sempre il pavimento e muovi solo le braccia, partendo dalle scapole. Meglio pochi centimetri puliti che tanta altezza sporca.",
+          attrezzatura:"Tappetino."
+        }},
+      { id:'p8', n:'Face pull con elastico', d:'3 serie da 12 ripetizioni', rec:'45 secondi tra le serie',
+        info:{
+          setup:"Aggancia l'elastico a un punto stabile all'altezza del viso (maniglia, porta chiusa con nodo). In piedi, un passo indietro per mettere in tensione l'elastico. Prendi le due estremità con le mani, palmi verso il basso, braccia distese davanti a te.",
+          esec:"Tira l'elastico verso il viso aprendo i gomiti verso l'esterno e in alto, fino a portare le mani vicino alle orecchie. Alla fine del movimento stringi le scapole per 1 secondo. Poi torna lentamente (circa 2-3 secondi) alla posizione di partenza.",
+          muscolo:"Deltoide posteriore, trapezio medio e romboidi: i muscoli che aprono le spalle all'indietro e correggono la posizione in avanti.",
+          resp:"Espira mentre tiri verso il viso, inspira mentre torni indietro.",
+          attenzione:"Non inclinare il busto all'indietro per tirare di più e non alzare le spalle: se lo fai l'elastico è troppo forte. Il lavoro deve sentirsi tra le scapole e dietro le spalle, non sul collo.",
+          attrezzatura:"Elastico (resta a casa)."
+        }},
+      { id:'p9', n:'Allungamento flessori dell\'anca', d:'60 secondi per lato', rec:'nessuno',
+        info:{
+          setup:"Mettiti in ginocchio su un ginocchio sul tappetino (puoi mettere un asciugamano sotto il ginocchio). L'altro piede è davanti a te con il ginocchio a 90°. Il busto è dritto.",
+          esec:"Contrai il gluteo della gamba che è in ginocchio e spingi il bacino leggermente in avanti (retroversione del bacino, cioè lo porti verso l'ombelico: serve a non inarcare la schiena). Senti l'allungamento nella parte davanti dell'anca. Per aumentarlo, solleva il braccio dello stesso lato della gamba inginocchiata. Tieni 60 secondi, poi cambia lato.",
+          muscolo:"Flessori dell'anca (ileopsoas) e quadricipite: stando seduta sono accorciati e tirano il bacino in avanti, aumentando l'arco lombare.",
+          resp:"Respira lentamente col naso e a ogni espirazione porta il bacino un po' più avanti.",
+          attenzione:"Errore comune: inarcare la zona lombare per sentire più allungamento. Se succede, accorcia il passo e stringi di più il gluteo.",
+          attrezzatura:"Tappetino. Un mattoncino sotto il ginocchio se ti dà fastidio."
+        }}
+    ]
+  },
+  {
+    id:'core',
+    titolo:'Core a casa',
+    sub:'3 volte a settimana · circa 12 min · dopo la routine postura',
+    obiettivoSett:3,
+    intro:"Core significa il blocco di muscoli del tronco (addominali profondi e superficiali, obliqui, muscoli della schiena e del bacino) che tengono la colonna stabile. Qui lo alleniamo come stabilizzatore: la schiena resta ferma e lavorano braccia e gambe, perché è così che il core serve davvero nei sollevamenti con i pesi e nella postura. Fai 3 serie per ogni esercizio, nell'ordine indicato. Se il pasto è stato pesante, aspetta 20-30 minuti prima di iniziare. Per progredire: quando riesci a completare tutte le serie al numero massimo di ripetizioni (o secondi) con buona tecnica per 2 sedute di fila, aggiungi qualche ripetizione o 5 secondi di tenuta.",
+    esercizi:[
+      { id:'c1', n:'Dead bug', d:'3 serie da 8 ripetizioni per lato', rec:'45 secondi tra le serie',
+        info:{
+          setup:"Sdraiata sulla schiena. Braccia dritte verso il soffitto, ginocchia piegate a 90° sopra le anche (posizione a «tavolino»). Schiaccia piano la zona lombare sul tappetino (bacino in retroversione: la schiena non deve staccarsi da terra).",
+          esec:"Abbassa lentamente un braccio sopra la testa e la gamba opposta stendendola in avanti, senza toccare terra (circa 3 secondi in discesa). Torna al centro e ripeti dall'altro lato. Alterna le due diagonali. La schiena resta incollata a terra per tutto il movimento.",
+          muscolo:"Trasverso dell'addome e retto addominale (addominali profondi): lavorano per tenere ferma la schiena mentre braccia e gambe si muovono.",
+          resp:"Espira lentamente mentre estendi braccio e gamba, inspira quando torni al centro. Espirare a fondo attiva gli addominali profondi.",
+          attenzione:"Se la zona lombare si stacca dal tappetino, riduci l'ampiezza: stendi la gamba solo a metà. È meglio un movimento corto e controllato che uno ampio e sbilanciato.",
+          attrezzatura:"Tappetino."
+        }},
+      { id:'c2', n:'Bird dog', d:'3 serie da 8 ripetizioni per lato', rec:'45 secondi tra le serie',
+        info:{
+          setup:"A quattro zampe: mani sotto le spalle, ginocchia sotto le anche, schiena piatta (immagina un bicchiere d'acqua appoggiato sulla zona lombare), nuca allineata alla colonna.",
+          esec:"Stendi contemporaneamente il braccio destro in avanti e la gamba sinistra all'indietro, fino ad avere braccio e gamba allineati con il busto. Tieni 2 secondi senza far oscillare il bacino. Torna lentamente e ripeti dall'altro lato.",
+          muscolo:"Muscoli profondi della schiena (multifidi, erettori spinali), glutei e addominali: stabilizzano la colonna mentre gli arti si muovono.",
+          resp:"Espira mentre estendi, inspira mentre torni in posizione.",
+          attenzione:"Non inarcare la schiena e non ruotare il bacino: i fianchi restano paralleli al pavimento. Non alzare la gamba più in alto del bacino.",
+          attrezzatura:"Tappetino."
+        }},
+      { id:'c3', n:'Plank (plancia)', d:'3 serie da 45-60 secondi', rec:'60 secondi tra le serie',
+        info:{
+          setup:"Appoggiati sugli avambracci con i gomiti sotto le spalle, gambe distese con le punte dei piedi a terra. Il corpo forma una linea dritta dalla testa ai talloni.",
+          esec:"Contrai gli addominali (come se volessi avvicinare le costole al bacino), stringi i glutei e spingi gli avambracci a terra. Tieni la posizione per il tempo indicato guardando un punto tra le mani.",
+          muscolo:"Retto e trasverso dell'addome, glutei e spalle: allenamento di stabilità del tronco nel suo insieme.",
+          resp:"Respira normalmente e con calma, senza trattenere il fiato. Espira lentamente stringendo di più gli addominali.",
+          attenzione:"Errori comuni: bacino che cede verso il basso (zona lombare troppo inarcata) o bacino troppo alto. Se non riesci a mantenere la linea, fai la serie più corta o appoggia le ginocchia a terra.",
+          attrezzatura:"Tappetino."
+        }},
+      { id:'c4', n:'Side plank (plancia laterale)', d:'3 serie da 20-30 secondi per lato', rec:'45 secondi tra le serie',
+        info:{
+          setup:"Sdraiata sul fianco, gomito sotto la spalla, avambraccio a terra perpendicolare al corpo. Piedi sovrapposti (o uno davanti all'altro per più stabilità). Per una versione più facile, tieni le ginocchia piegate.",
+          esec:"Solleva il bacino da terra fino a formare una linea retta dalla testa ai piedi. Tieni il tempo indicato e scendi con controllo. Poi cambia lato.",
+          muscolo:"Obliqui e quadrato dei lombi (muscoli laterali del tronco), gluteo medio: stabilizzano la colonna lateralmente.",
+          resp:"Respira con calma e costanza, non trattenere il fiato. Espira lento mentre sali.",
+          attenzione:"Non lasciare cadere il bacino in avanti o indietro: il corpo resta in un solo piano, come se fossi appoggiata a una parete. Spalla lontana dall'orecchio, non lasciarla cadere.",
+          attrezzatura:"Tappetino."
+        }},
+      { id:'c5', n:'Pallof press con elastico', d:'3 serie da 10 ripetizioni per lato', rec:'45 secondi tra le serie',
+        info:{
+          setup:"Aggancia l'elastico a un punto stabile all'altezza del petto. Mettiti di fianco, con il punto di ancoraggio alla tua sinistra, a una distanza che metta in tensione l'elastico. Piedi larghi quanto le spalle, ginocchia leggermente piegate. Tieni le mani con l'elastico davanti al petto.",
+          esec:"Spingi lentamente le mani dritte davanti a te, fino ad avere le braccia distese, e resisti alla rotazione che l'elastico cerca di imporre al tronco. Tieni 2 secondi con le braccia distese, poi riporta le mani al petto in modo controllato. 10 ripetizioni, poi cambia lato.",
+          muscolo:"Obliqui e muscoli profondi del core (anti-rotazione): impari a tenere il busto fermo contro una forza che prova a ruotarlo, cosa che serve in tutti gli esercizi con i pesi.",
+          resp:"Espira mentre spingi in avanti, inspira mentre riporti le mani al petto.",
+          attenzione:"Non ruotare il busto verso l'ancoraggio e non inarcare la schiena. Se non riesci a restare ferma, usa un elastico più leggero o avvicinati al punto di ancoraggio.",
+          attrezzatura:"Elastico (resta a casa)."
+        }}
+    ]
+  }
+];
+function posturaKey(date){ return `postura-v1-${date}`; }
+async function posturaGetDone(date){
+  try{
+    const r = await window.storage.get(posturaKey(date), false);
+    if(!r || !r.value) return {};
+    const o = JSON.parse(r.value);
+    return (o && o.done) || {};
+  }catch(e){ return {}; }
+}
+async function posturaSetDone(date, done){
+  await window.storage.set(posturaKey(date), JSON.stringify({ date, done }), false);
+}
+function posturaLast7Dates(){
+  const out = [];
+  const now = new Date();
+  for(let i=0;i<7;i++){
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()-i);
+    out.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+  }
+  return out;
+}
+async function posturaWeekCounts(){
+  const counts = { postura:0, core:0 };
+  const dates = posturaLast7Dates();
+  const all = await Promise.all(dates.map(d=>posturaGetDone(d)));
+  all.forEach(done=>{ if(done.postura) counts.postura++; if(done.core) counts.core++; });
+  return counts;
+}
+function openPosturaInfo(ex){
+  openExerciseInfo({ n:ex.n, info:ex.info });
+  const scroll = document.getElementById('infoScroll');
+  scroll.innerHTML = `
+    <div class="info-block"><div class="info-block-label">${ICO_MOVE} Quanto e recupero</div><p><b>${ex.d}</b> · Recupero: ${ex.rec}</p></div>
+  ` + scroll.innerHTML;
+}
+function renderPostura(routineId){
+  state.screen = 'postura';
+  closeAllOverlays();
+  setTimerBarVisible(false);
+  if(!routineId){
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="back" id="btnBack">${ICO.back}</button>
+        <div class="titles"><h1>Postura e core</h1><div class="eyebrow" style="margin-top:3px;">Da fare a casa</div></div>
+      </div>
+      <div class="wrap">
+        <div class="section-label">Le tue routine</div>
+        ${POSTURA_ROUTINES.map(r=>`
+          <button class="home-card postura-card" data-rid="${r.id}" style="margin-bottom:8px;">
+            <div class="hc-ico">${ICO.muscleHome}</div>
+            <div class="hc-info">
+              <div class="hc-title">${r.titolo}</div>
+              <div class="hc-sub">${r.sub}</div>
+              <div class="hc-sub" id="pcount-${r.id}" style="margin-top:2px;"></div>
+            </div>
+            <div class="hc-arrow">${ICO.chev}</div>
+          </button>
+        `).join('')}
+        <div class="info-block" style="margin-top:14px;">
+          <p style="font-size:13px;color:var(--text-muted);">La mobilità prima di ogni allenamento resta quella del riscaldamento di ogni giorno: qui trovi solo il lavoro da fare a casa (roller, mattoncini ed elastici restano a casa).</p>
+        </div>
+      </div>
+    `;
+    document.getElementById('btnBack').onclick = renderAllenamento;
+    app.querySelectorAll('.postura-card').forEach(btn=>{
+      btn.addEventListener('click', ()=> renderPostura(btn.dataset.rid));
+    });
+    posturaWeekCounts().then(c=>{
+      POSTURA_ROUTINES.forEach(r=>{
+        const el = document.getElementById('pcount-'+r.id);
+        if(el) el.textContent = `Ultimi 7 giorni: ${c[r.id]} / ${r.obiettivoSett}`;
+      });
+    });
+    return;
+  }
+  const r = POSTURA_ROUTINES.find(x=>x.id===routineId);
+  if(!r){ renderPostura(); return; }
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="back" id="btnBack">${ICO.back}</button>
+      <div class="titles"><h1>${r.titolo}</h1><div class="eyebrow" style="margin-top:3px;">${r.sub}</div></div>
+    </div>
+    <div class="wrap">
+      <div class="info-block"><p>${r.intro}</p></div>
+      <div class="section-label">Esercizi</div>
+      ${r.esercizi.map((e,i)=>`
+        <button class="home-card postura-ex" data-eid="${e.id}" style="margin-bottom:8px;">
+          <div class="hc-ico" style="font-family:var(--mono);font-weight:700;">${i+1}</div>
+          <div class="hc-info">
+            <div class="hc-title">${e.n}</div>
+            <div class="hc-sub">${e.d}</div>
+          </div>
+          <div class="hc-arrow">${ICO.chev}</div>
+        </button>
+      `).join('')}
+      <button class="cta-next" id="btnPosturaDone" style="margin-top:14px;">
+        <div class="cta-next-eyebrow">Oggi</div>
+        <div class="cta-next-title" id="posturaDoneTitle">Segna come fatta</div>
+        <div class="cta-next-sub" id="posturaDoneSub">—</div>
+        <div class="cta-next-arrow">${ICO.chev}</div>
+      </button>
+    </div>
+  `;
+  document.getElementById('btnBack').onclick = ()=> renderPostura();
+  app.querySelectorAll('.postura-ex').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const ex = r.esercizi.find(x=>x.id===btn.dataset.eid);
+      if(ex) openPosturaInfo(ex);
+    });
+  });
+  const oggi = todayLocalISO();
+  const refresh = async ()=>{
+    const done = await posturaGetDone(oggi);
+    const c = await posturaWeekCounts();
+    const t = document.getElementById('posturaDoneTitle');
+    const s = document.getElementById('posturaDoneSub');
+    if(!t || !s) return;
+    t.textContent = done[r.id] ? 'Fatta oggi ✓' : 'Segna come fatta';
+    s.textContent = `Ultimi 7 giorni: ${c[r.id]} / ${r.obiettivoSett}` + (done[r.id] ? ' · tocca per annullare' : '');
+  };
+  document.getElementById('btnPosturaDone').onclick = async ()=>{
+    try{
+      const done = await posturaGetDone(oggi);
+      done[r.id] = !done[r.id];
+      await posturaSetDone(oggi, done);
+      showToast(done[r.id] ? 'Salvato ✓' : 'Annullato');
+      refresh();
+    }catch(e){
+      showToast('Errore salvataggio');
+    }
+  };
+  refresh();
+}
+
 /* ============== ALLENAMENTO (sezione) ============== */
 function renderAllenamento(){
   state.screen = 'allenamento';
@@ -2442,6 +2731,14 @@ function renderAllenamento(){
           <div class="hc-info">
             <div class="hc-title">Cicli di allenamento</div>
             <div class="hc-sub">Scheda attuale e allenamenti precedenti</div>
+          </div>
+          <div class="hc-arrow">${ICO.chev}</div>
+        </button>
+        <button class="home-card" data-go="postura">
+          <div class="hc-ico">${ICO.muscleHome}</div>
+          <div class="hc-info">
+            <div class="hc-title">Postura e core</div>
+            <div class="hc-sub">Routine da fare a casa: postura e core</div>
           </div>
           <div class="hc-arrow">${ICO.chev}</div>
         </button>
@@ -2485,6 +2782,7 @@ function renderAllenamento(){
     btn.addEventListener('click', ()=>{
       const go = btn.dataset.go;
       if(go==='cicli') renderCicli();
+      else if(go==='postura') renderPostura();
       else if(go==='misure') renderMisure(undefined,'circ');
       else if(go==='peso') renderMisure(undefined,'peso');
       else if(go==='stats') renderStats();
