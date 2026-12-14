@@ -106,6 +106,7 @@ input{font-family:inherit;}
 }
 .wrap{max-width:640px;margin:0 auto;padding:20px 18px 0;}
 .hero{padding:34px 18px 10px;text-align:left;max-width:640px;margin:0 auto;}
+.hero.hero-compact{padding-top:92px;}
 .home-logo{height:42px;width:auto;max-width:180px;display:block;margin-bottom:24px;object-fit:contain;}
 .hero .eyebrow{
   font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--accent);
@@ -816,6 +817,32 @@ input{font-family:inherit;}
   -webkit-tap-highlight-color:transparent;
 }
 .global-home-btn.show{display:flex;}
+.nav-menu{position:fixed;inset:0;z-index:120;display:none;}
+.nav-menu.open{display:block;}
+.nav-menu-bg{position:absolute;inset:0;background:rgba(8,10,10,0.72);}
+.nav-menu-panel{
+  position:absolute;top:0;left:0;bottom:0;width:min(320px,86vw);
+  background:var(--bg-elev);border-right:1px solid var(--border-strong);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(env(safe-area-inset-top) + 16px) 0 calc(env(safe-area-inset-bottom) + 24px);
+  animation:navIn .18s ease-out;
+}
+@keyframes navIn{from{transform:translateX(-16px);opacity:0;}to{transform:none;opacity:1;}}
+.nav-menu-head{display:flex;align-items:center;justify-content:space-between;padding:0 18px 10px;}
+.nav-menu-head img{width:42px;height:18px;object-fit:cover;object-position:left center;}
+.nav-menu-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);display:flex;align-items:center;justify-content:center;}
+.nav-menu-close svg{width:16px;height:16px;}
+.nav-sec{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:700;padding:16px 18px 6px;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:none;border:none;color:var(--text);font-size:15px;font-weight:600;
+  padding:12px 18px;-webkit-tap-highlight-color:transparent;
+}
+.nav-item:active{background:var(--bg-card-hover);}
+.nav-item.current{color:var(--accent);background:var(--accent-dim);}
+.nav-item.nav-back{color:var(--text-muted);border-bottom:1px solid var(--border);margin-bottom:4px;}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;}
+
 .global-home-btn.hero-pos{top:38px;}
 .global-home-btn img{width:42px;height:18px;object-fit:cover;object-position:left center;display:block;}
 body.has-global-home .topbar{padding-right:96px;}
@@ -1818,6 +1845,7 @@ function setTimerBarVisible(v){ document.body.classList.toggle('has-timerbar', v
    restare sopra tutto e bloccare i tap sulla schermata successiva. Richiamata
    all'inizio di ogni schermata principale, li chiude sempre preventivamente. */
 function closeAllOverlays(){
+  const nm = document.getElementById('navMenu'); if(nm) nm.classList.remove('open');
   const co = document.getElementById('confirmOverlay'); if(co) co.classList.remove('open');
   const is = document.getElementById('infoSheet'); if(is) is.classList.remove('open');
 }
@@ -2396,6 +2424,7 @@ function renderForgotPassword(){
 }
 /* ============== ICONS ============== */
 const ICO = {
+  hamburger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>',
   chevDown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
@@ -2764,8 +2793,7 @@ function renderAllenamento(){
   const nome = displayNameOf(currentUser);
   app.innerHTML = `
     <button class="home-back-btn" id="btnBack">${ICO.back}</button>
-    <div class="hero">
-      <img src="${LOGO_URI}" class="home-logo" alt="Shape & Track">
+    <div class="hero hero-compact">
       <h1>Ciao,<br>${nome || 'Silvana'}.</h1>
       <p class="tagline">Allenamento, misure, progressi.<br><span class="accent">Tutto in un unico posto.</span></p>
     </div>
@@ -4642,8 +4670,7 @@ async function renderAlimentazione(){
   const nome = displayNameOf(currentUser);
   app.innerHTML = `
     <button class="home-back-btn" id="btnBack">${ICO.back}</button>
-    <div class="hero">
-      <img src="${LOGO_URI}" class="home-logo" alt="Shape & Track">
+    <div class="hero hero-compact">
       <h1>Ciao,<br>${nome || 'Silvana'}.</h1>
       <p class="tagline">Il tuo piano alimentare.<br><span class="accent">Pasto dopo pasto, verso l'obiettivo.</span></p>
     </div>
@@ -10275,18 +10302,92 @@ globalHomeBtn.id = 'globalHomeBtn';
 globalHomeBtn.setAttribute('aria-label','Vai alla home');
 globalHomeBtn.innerHTML = `<img src="${LOGO_URI}" alt="Shape & Track">`;
 document.body.appendChild(globalHomeBtn);
+/* Prima di lasciare una schermata salva quello che e' in sospeso. */
+async function prepareLeave(){
+  try{ await flushAlimSaveNow(); }catch(e){}
+  try{ if(state.screen==='workout' && state.log){ clearTimeout(saveTimeout); await saveLog(false); } }catch(e){}
+}
 function aggiornaGlobalHomeBtn(){
   const mostra = !!currentUser && state.screen !== 'home';
   globalHomeBtn.classList.toggle('show', mostra);
   document.body.classList.toggle('has-global-home', mostra);
   globalHomeBtn.classList.toggle('hero-pos', !!app.querySelector('.home-back-btn'));
+  /* Al posto della freccia indietro: il tasto menu. */
+  app.querySelectorAll('#btnBack').forEach(b=>{
+    if(b.dataset.menu !== '1'){ b.dataset.menu = '1'; b.innerHTML = ICO.hamburger; b.setAttribute('aria-label','Menu'); }
+  });
 }
 new MutationObserver(aggiornaGlobalHomeBtn).observe(app, { childList:true });
-globalHomeBtn.addEventListener('click', async ()=>{
-  try{ await flushAlimSaveNow(); }catch(e){}
-  try{ if(state.screen==='workout' && state.log) { clearTimeout(saveTimeout); await saveLog(false); } }catch(e){}
-  renderHome();
-});
+globalHomeBtn.addEventListener('click', async ()=>{ await prepareLeave(); renderHome(); });
+
+/* ============== MENU DI NAVIGAZIONE ==============
+   Il tasto in alto a sinistra (prima freccia indietro) apre questo menu:
+   da qui si arriva a qualsiasi sezione senza tornare indietro passo passo.
+   "Indietro" resta come prima voce e fa quello che faceva la freccia. */
+let navBackBypass = false;
+const navMenuEl = document.createElement('div');
+navMenuEl.className = 'nav-menu';
+navMenuEl.id = 'navMenu';
+document.body.appendChild(navMenuEl);
+function chiudiNavMenu(){ navMenuEl.classList.remove('open'); }
+async function apriDiarioOggi(){
+  const today = todayLocalISO();
+  const e = await loadAlimEntry(today);
+  if(e && e.finalized === false && giornoOrLibero(e.giornoBaseId)) return renderGiornoAlimentare(giornoOrLibero(e.giornoBaseId).id);
+  if(e && e.finalized === true) return openAlimEntryForEdit(today);
+  return renderDiarioLibero();
+}
+function navMenuVoci(){
+  return [
+    { sec:'Allenamento' },
+    { k:'allenamento', t:'Allenamento', fn:()=>renderAllenamento() },
+    { k:'cicli', t:'Cicli di allenamento', fn:()=>renderCicli() },
+    { k:'postura', t:'Postura e core', fn:()=>renderPostura() },
+    { k:'misure-circ', t:'Circonferenze', fn:()=>renderMisure(undefined,'circ') },
+    { k:'misure-peso', t:'Peso', fn:()=>renderMisure(undefined,'peso') },
+    { k:'stats', t:'Statistiche allenamento', fn:()=>renderStats() },
+    { k:'cronologia', t:'Storico allenamenti e misure', fn:()=>renderCronologia() },
+    { sec:'Alimentazione' },
+    { k:'alimentazione', t:'Alimentazione', fn:()=>renderAlimentazione() },
+    { k:'diario', t:'Registra cosa mangi', fn:()=>apriDiarioOggi() },
+    { k:'alimMenu', t:'Menu del piano', fn:()=>renderMenuAlimentazione() },
+    { k:'alimStats', t:'Statistiche alimentazione', fn:()=>renderStatsAlimentazione() },
+    { k:'alimStorico', t:'Storico alimentazione', fn:()=>renderStoricoAlimentazione() },
+    { k:'alimMieiAlimenti', t:'I miei alimenti', fn:()=>{ mieiAlimentiRitorno = null; renderMieiAlimenti(); } },
+    { k:'alimProfilo', t:'Profilo e target', fn:()=>renderProfiloAlimentazione() },
+  ];
+}
+function apriNavMenu(){
+  const back = document.getElementById('btnBack');
+  const cur = state.screen;
+  const voci = navMenuVoci();
+  navMenuEl.innerHTML = `
+    <div class="nav-menu-bg" data-close="1"></div>
+    <div class="nav-menu-panel">
+      <div class="nav-menu-head"><img src="${LOGO_URI}" alt="Shape & Track"><button class="nav-menu-close" data-close="1" aria-label="Chiudi">${ICO.close}</button></div>
+      <button class="nav-item nav-back" data-i="back">${ICO.back}<span>Indietro</span></button>
+      <button class="nav-item ${cur==='home'?'current':''}" data-i="home">Home</button>
+      ${voci.map((v,i)=> v.sec ? `<div class="nav-sec">${v.sec}</div>` : `<button class="nav-item ${v.k===cur?'current':''}" data-i="${i}">${v.t}</button>`).join('')}
+    </div>`;
+  navMenuEl.classList.add('open');
+  navMenuEl.querySelectorAll('[data-close]').forEach(el=> el.addEventListener('click', chiudiNavMenu));
+  navMenuEl.querySelectorAll('.nav-item').forEach(el=> el.addEventListener('click', async ()=>{
+    const i = el.dataset.i;
+    chiudiNavMenu();
+    if(i === 'back'){ if(back){ navBackBypass = true; back.click(); navBackBypass = false; } return; }
+    await prepareLeave();
+    if(i === 'home') renderHome(); else voci[+i].fn();
+  }));
+}
+/* Intercetta il tocco sul vecchio tasto indietro (in fase di cattura, prima
+   dei suoi gestori) e apre il menu al suo posto. */
+document.addEventListener('click', (e)=>{
+  if(navBackBypass) return;
+  const b = e.target.closest && e.target.closest('#btnBack');
+  if(!b || !app.contains(b)) return;
+  e.stopPropagation(); e.preventDefault();
+  apriNavMenu();
+}, true);
 auth.onAuthStateChanged((user)=>{
   currentUser = user;
   if(user){
