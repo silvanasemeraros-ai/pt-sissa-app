@@ -599,6 +599,16 @@ input{font-family:inherit;}
 .range-chip.active{background:var(--accent);color:#101314;border-color:var(--accent);font-weight:700;}
 /* CRONOLOGIA */
 .month-group{margin-bottom:22px;}
+.month-group.collapsible{margin-bottom:12px;}
+.month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;color:var(--text);text-align:left;-webkit-tap-highlight-color:transparent;}
+.month-head .mh-name{font-family:var(--disp);font-size:22px;letter-spacing:0.03em;}
+.month-head .mh-right{display:flex;align-items:center;gap:10px;}
+.month-head .mh-count{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-dim);padding:4px 9px;border-radius:999px;font-weight:700;}
+.month-head .mh-chev{width:18px;height:18px;color:var(--text-muted);transition:transform .2s;display:flex;}
+.month-head .mh-chev svg{width:18px;height:18px;}
+.month-group.open .mh-chev{transform:rotate(180deg);}
+.month-body{display:none;padding-top:10px;}
+.month-group.open .month-body{display:block;}
 .month-title{
   font-family:var(--disp);font-size:20px;letter-spacing:.02em;color:var(--text);margin-bottom:10px;
 }
@@ -10140,6 +10150,7 @@ async function getAllSessionsFlat(){
   }));
 }
 let storicoTab = 'allenamenti';
+let cronMesiAperti = null; // mesi aperti nello storico allenamenti (null = solo il piu' recente)
 async function renderCronologia(){
   state.screen = 'cronologia';
   closeAllOverlays();
@@ -10195,6 +10206,7 @@ async function refreshCronologia(){
     groups[ym].push(s);
   });
   const monthKeys = Object.keys(groups).sort().reverse();
+  if(!cronMesiAperti) cronMesiAperti = new Set(monthKeys.slice(0,1));
   wrap.innerHTML = monthKeys.map(ym=>{
     const [y,m] = ym.split('-');
     const mi = parseInt(m)-1;
@@ -10225,8 +10237,23 @@ async function refreshCronologia(){
         </div>
       `;
     }).join('');
-    return `<div class="month-group"><div class="month-title">${label}</div>${rows}</div>`;
+    const n = groups[ym].length;
+    return `<div class="month-group collapsible ${cronMesiAperti.has(ym)?'open':''}" data-ym="${ym}">
+      <button class="month-head" type="button" aria-expanded="${cronMesiAperti.has(ym)}">
+        <span class="mh-name">${label}</span>
+        <span class="mh-right"><span class="mh-count">${n} ${n===1?'allenamento':'allenamenti'}</span><span class="mh-chev">${ICO.chevDown}</span></span>
+      </button>
+      <div class="month-body">${rows}</div>
+    </div>`;
   }).join('');
+  wrap.querySelectorAll('.month-head').forEach(h=>{
+    h.addEventListener('click', ()=>{
+      const g = h.closest('.month-group');
+      const aperto = g.classList.toggle('open');
+      h.setAttribute('aria-expanded', aperto);
+      if(aperto) cronMesiAperti.add(g.dataset.ym); else cronMesiAperti.delete(g.dataset.ym);
+    });
+  });
   wrap.querySelectorAll('.session-row').forEach(row=>{
     row.addEventListener('click', async ()=>{
       await openExistingSession(row.dataset.gid, row.dataset.session);
