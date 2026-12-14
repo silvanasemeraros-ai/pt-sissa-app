@@ -807,6 +807,18 @@ input{font-family:inherit;}
   display:flex;align-items:center;justify-content:center;color:var(--text);
 }
 .home-back-btn svg{width:16px;height:16px;}
+/* Logo in alto a destra su tutte le schermate (tranne la home): tocco = torna alla home */
+.global-home-btn{
+  position:fixed;top:15px;right:18px;z-index:41;
+  display:none;align-items:center;justify-content:center;
+  height:34px;padding:0 10px;border-radius:17px;
+  border:1px solid var(--border-strong);background:var(--bg-card);
+  -webkit-tap-highlight-color:transparent;
+}
+.global-home-btn.show{display:flex;}
+.global-home-btn.hero-pos{top:38px;}
+.global-home-btn img{width:42px;height:18px;object-fit:cover;object-position:left center;display:block;}
+body.has-global-home .topbar{padding-right:96px;}
 /* MISURE (contrasto piu' netto + tocchi di arancione del brand) */
 .measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
 .measure-field{background:var(--bg-card-hover);border:1px solid rgba(255,92,57,0.3);border-radius:12px;padding:12px;}
@@ -819,6 +831,10 @@ input{font-family:inherit;}
   padding:10px 8px;color:var(--accent);font-family:var(--mono);font-size:16px;font-weight:700;text-align:center;
 }
 .measure-field input:focus{outline:none;border-color:var(--accent);}
+.peso-media{display:flex;flex-direction:column;justify-content:center;}
+.peso-media .pm-val{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--text);line-height:1.1;}
+.peso-media .pm-val small{font-size:13px;color:var(--text-muted);font-weight:600;margin-left:3px;}
+.peso-media .pm-sub{font-size:11px;line-height:1.45;color:var(--text-muted);margin-top:8px;}
 .measure-field input::placeholder{color:var(--text-faint);}
 .measure-field .mf-unit{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:700;flex-shrink:0;}
 .measure-row{
@@ -8545,6 +8561,28 @@ function fmtDayMonth(iso){
    modalità "modifica": i campi vengono precompilati con i valori già salvati
    e il salvataggio aggiorna quella stessa rilevazione (stessa chiave) invece
    di crearne una nuova — così non si generano duplicati in Storico misure. */
+/* Media del peso negli ultimi 7 giorni (il giorno scelto + i 6 precedenti):
+   se in un giorno ci sono piu' pesate se ne fa prima la media, poi si media
+   tra i giorni che hanno almeno un dato. `extra` e' il valore che stai
+   scrivendo adesso (non ancora salvato) per la data scelta. */
+function addDaysISO(iso, n){
+  const d = new Date(iso+'T00:00:00');
+  d.setDate(d.getDate()+n);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function mediaPeso7(pesi, dataISO, extra){
+  const inizio = addDaysISO(dataISO, -6);
+  const perGiorno = {};
+  pesi.forEach(p=>{
+    if(p.date < inizio || p.date > dataISO) return;
+    (perGiorno[p.date] = perGiorno[p.date] || []).push(p.kg);
+  });
+  if(typeof extra === 'number' && !isNaN(extra)) (perGiorno[dataISO] = perGiorno[dataISO] || []).push(extra);
+  const giorni = Object.keys(perGiorno);
+  if(!giorni.length) return null;
+  const medie = giorni.map(g=> perGiorno[g].reduce((a,b)=>a+b,0)/perGiorno[g].length);
+  return { media: medie.reduce((a,b)=>a+b,0)/medie.length, giorni: giorni.length, inizio };
+}
 async function renderMisure(editEntry, mode){
   mode = mode || 'circ';
   const modeKeys = misureKeysOf(mode);
@@ -8555,6 +8593,17 @@ async function renderMisure(editEntry, mode){
   const today = todayLocalISO();
   const isEdit = !!editEntry;
   const goBack = ()=> isEdit ? renderCronologia() : renderAllenamento();
+  /* Pesi gia' salvati (per la media a 7 giorni): una sola lettura all'apertura. */
+  let pesiSalvati = [];
+  if(isPeso){
+    try{
+      (await listMeasureEntries()).forEach(e=>{
+        if(isEdit && e.key === editEntry.key) return; // quello che stai modificando conta col valore nuovo
+        const kg = parseFloat(e.values && e.values.peso);
+        if(!isNaN(kg)) pesiSalvati.push({ date:e.date, kg });
+      });
+    }catch(err){}
+  }
   app.innerHTML = `
     <div class="topbar">
       <button class="back" id="btnBack">${ICO.back}</button>
@@ -8579,12 +8628,34 @@ async function renderMisure(editEntry, mode){
               <div class="mf-tip" id="tip-${k}">${MISURE_FIELD_TIPS[k]||''}</div>
             </div>
           `).join('')}
+          ${isPeso && g.keys.includes('peso') ? `
+            <div class="measure-field peso-media">
+              <label>Media 7 giorni</label>
+              <div class="pm-val" id="pesoMediaVal">—</div>
+              <div class="pm-sub" id="pesoMediaSub"></div>
+            </div>` : ''}
         </div>
       `).join('')}
       <button class="cta" id="btnSaveMisure">${isEdit ? 'Salva modifiche' : (isPeso ? 'Salva peso' : 'Salva circonferenze')}</button>
     </div>
   `;
   document.getElementById('btnBack').onclick = goBack;
+  if(isPeso){
+    /* Si ricalcola a ogni cifra scritta e a ogni cambio di data, includendo
+       il peso che stai inserendo adesso. */
+    const aggiornaMedia = ()=>{
+      const valEl = document.getElementById('pesoMediaVal'), subEl = document.getElementById('pesoMediaSub');
+      if(!valEl) return;
+      const data = (document.getElementById('misureDate').value) || today;
+      const r = mediaPeso7(pesiSalvati, data, parseFloat(document.getElementById('mf-peso').value));
+      if(!r){ valEl.innerHTML = '—'; subEl.textContent = 'Inserisci qualche peso e qui compare la media degli ultimi 7 giorni.'; return; }
+      valEl.innerHTML = `${(Math.round(r.media*10)/10).toFixed(1).replace('.',',')}<small>kg</small>`;
+      subEl.textContent = `${r.giorni} ${r.giorni===1?'giorno con peso':'giorni con peso'} tra il ${fmtDayMonth(r.inizio)} e il ${fmtDayMonth(data)}`;
+    };
+    document.getElementById('mf-peso').addEventListener('input', aggiornaMedia);
+    document.getElementById('misureDate').addEventListener('change', aggiornaMedia);
+    aggiornaMedia();
+  }
   document.getElementById('btnSaveMisure').onclick = async ()=>{
     const date = document.getElementById('misureDate').value || today;
     const values = {};
@@ -10193,6 +10264,29 @@ async function riprendiAllenamentoInCorso(){
     showToast('Allenamento ripreso da dove eri rimasta');
   }catch(e){}
 }
+/* ============== LOGO -> HOME su tutte le schermate ==============
+   Un unico pulsante fisso fuori da #app (cosi' non va ricreato a ogni
+   schermata): compare dopo l'accesso su ogni schermata tranne la home, e
+   prima di uscire salva quello che e' in sospeso (diario alimentare o
+   allenamento in corso), come fa il tasto indietro. */
+const globalHomeBtn = document.createElement('button');
+globalHomeBtn.className = 'global-home-btn';
+globalHomeBtn.id = 'globalHomeBtn';
+globalHomeBtn.setAttribute('aria-label','Vai alla home');
+globalHomeBtn.innerHTML = `<img src="${LOGO_URI}" alt="Shape & Track">`;
+document.body.appendChild(globalHomeBtn);
+function aggiornaGlobalHomeBtn(){
+  const mostra = !!currentUser && state.screen !== 'home';
+  globalHomeBtn.classList.toggle('show', mostra);
+  document.body.classList.toggle('has-global-home', mostra);
+  globalHomeBtn.classList.toggle('hero-pos', !!app.querySelector('.home-back-btn'));
+}
+new MutationObserver(aggiornaGlobalHomeBtn).observe(app, { childList:true });
+globalHomeBtn.addEventListener('click', async ()=>{
+  try{ await flushAlimSaveNow(); }catch(e){}
+  try{ if(state.screen==='workout' && state.log) { clearTimeout(saveTimeout); await saveLog(false); } }catch(e){}
+  renderHome();
+});
 auth.onAuthStateChanged((user)=>{
   currentUser = user;
   if(user){
