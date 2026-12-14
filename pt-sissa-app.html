@@ -924,6 +924,9 @@ let currentUser = null;
    logica dell'app sotto resta invariata. I dati vivono nel cloud legati
    all'account, quindi non si perdono cambiando telefono, browser o
    cancellando la cronologia di Safari. */
+/* Copia in memoria di tutte le sessioni di allenamento (vedi getAllSessionsRaw):
+   si svuota da sola ogni volta che una sessione viene salvata o cancellata. */
+let sessionsRawCache = null;
 window.storage = {
   _col(){
     if(!currentUser) throw new Error('Utente non autenticato');
@@ -936,6 +939,7 @@ window.storage = {
      di dire "Salvato ✓" quando in realta' non e' stato salvato nulla. */
   async set(key, value, _unused){
     await this._col().doc(key).set({ value });
+    if(String(key).startsWith('log-v2-')) sessionsRawCache = null;
     return true;
   },
   async get(key, _unused){
@@ -946,6 +950,7 @@ window.storage = {
   },
   async delete(key, _unused){
     await this._col().doc(key).delete();
+    if(String(key).startsWith('log-v2-')) sessionsRawCache = null;
     return true;
   },
   async list(prefix, _unused){
@@ -2736,6 +2741,7 @@ function renderPostura(routineId){
 
 /* ============== ALLENAMENTO (sezione) ============== */
 function renderAllenamento(){
+  getAllSessionsRaw(); // precarica lo storico: le statistiche si aprono subito
   state.screen = 'allenamento';
   closeAllOverlays();
   setTimerBarVisible(false);
@@ -2939,337 +2945,6 @@ const ALIM_MACRO_META = {
   c:    { tab:'Carb.',  nome:'Carboidrati',  unit:'g' },
   g:    { tab:'Grassi', nome:'Grassi',       unit:'g' },
 };
-/* Ingredienti delle cene, in QUANTITA' GIA' RIFERITA ALLA TUA PORZIONE — per
-   la lista della spesa settimanale (vedi "Componi la tua settimana"). Le cene
-   condivise (Frittata, Vellutata, Burritos, Gateau) sono ricette pensate per
-   2 persone: qui i grammi sono gia' dimezzati rispetto alla ricetta intera,
-   cosi' come richiesto — la lista della spesa mostra sempre solo cio' che
-   serve a te, e sara' l'utente a raddoppiare quando cucina per due. Tartare
-   e Petto di pollo al limone erano gia' pensate come porzione singola nel
-   piano, quindi qui compaiono senza modifiche. Gli ingredienti senza una
-   quantita' numerica pulita (es. "un filo d'olio", spezie q.b.) restano solo
-   come nota testuale (qty:null) invece di un valore inventato, per non
-   introdurre numeri che il piano non da' davvero. La chiave e' la stessa
-   stringa usata come "nome" della cena in ALIM_GIORNI. */
-const ALIM_CENE_RICETTE = {
-  "Gateau di patate (tua porzione)": {
-    "ingredienti": [
-      {
-        "n": "Patate",
-        "qty": 450,
-        "unit": "g"
-      },
-      {
-        "n": "Uova",
-        "qty": 0.5,
-        "unit": "uova"
-      },
-      {
-        "n": "Parmigiano Reggiano",
-        "qty": 15,
-        "unit": "g"
-      },
-      {
-        "n": "Formaggio filante (scamorza/provola)",
-        "qty": 27,
-        "unit": "g"
-      },
-      {
-        "n": "Prosciutto cotto",
-        "qty": 30,
-        "unit": "g"
-      },
-      {
-        "n": "Burro",
-        "qty": 5,
-        "unit": "g"
-      },
-      {
-        "n": "Pangrattato",
-        "qty": 12,
-        "unit": "g"
-      },
-      {
-        "n": "Latte (se l'impasto e' asciutto)",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Sale",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Pepe",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Noce moscata",
-        "qty": null,
-        "unit": "q.b."
-      }
-    ]
-  },
-  "Vellutata di lenticchie (tua porzione)": {
-    "ingredienti": [
-      {
-        "n": "Lenticchie precotte (lattina)",
-        "qty": 243,
-        "unit": "g"
-      },
-      {
-        "n": "Patate",
-        "qty": 320,
-        "unit": "g"
-      },
-      {
-        "n": "Albume d'uovo",
-        "qty": 90,
-        "unit": "ml"
-      },
-      {
-        "n": "Scalogno",
-        "qty": 15,
-        "unit": "g"
-      },
-      {
-        "n": "Olio EVO",
-        "qty": 9,
-        "unit": "g"
-      },
-      {
-        "n": "Rosmarino",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Sale",
-        "qty": null,
-        "unit": "q.b."
-      }
-    ]
-  },
-  "Frittata di zucchine e prosciutto, con pane (tua porzione)": {
-    "ingredienti": [
-      {
-        "n": "Uova",
-        "qty": 2,
-        "unit": "uova"
-      },
-      {
-        "n": "Zucchine",
-        "qty": 100,
-        "unit": "g"
-      },
-      {
-        "n": "Patate",
-        "qty": 80,
-        "unit": "g"
-      },
-      {
-        "n": "Parmigiano Reggiano",
-        "qty": 10,
-        "unit": "g"
-      },
-      {
-        "n": "Prosciutto cotto",
-        "qty": 45,
-        "unit": "g"
-      },
-      {
-        "n": "Olio EVO",
-        "qty": 3,
-        "unit": "g"
-      },
-      {
-        "n": "Pane ai cereali",
-        "qty": 70,
-        "unit": "g"
-      },
-      {
-        "n": "Sale",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Pepe",
-        "qty": null,
-        "unit": "q.b."
-      }
-    ]
-  },
-  "Burritos di pollo (tua porzione)": {
-    "ingredienti": [
-      {
-        "n": "Petto di pollo",
-        "qty": 150,
-        "unit": "g"
-      },
-      {
-        "n": "Tortillas grandi",
-        "qty": 1,
-        "unit": "tortillas"
-      },
-      {
-        "n": "Insalata",
-        "qty": 25,
-        "unit": "g"
-      },
-      {
-        "n": "Pomodori",
-        "qty": 30,
-        "unit": "g"
-      },
-      {
-        "n": "Philadelphia (Milbona, senza lattosio)",
-        "qty": 19,
-        "unit": "g"
-      },
-      {
-        "n": "Glassa per pollo (BBQ/teriyaki)",
-        "qty": 7.5,
-        "unit": "g"
-      },
-      {
-        "n": "Maionese",
-        "qty": 16,
-        "unit": "g"
-      }
-    ]
-  },
-  "Panino con tartare di manzo (tua porzione)": {
-    "ingredienti": [
-      {
-        "n": "Tartare di manzo pronta",
-        "qty": 100,
-        "unit": "g"
-      },
-      {
-        "n": "Puccia salentina (Certosa)",
-        "qty": 115,
-        "unit": "g"
-      },
-      {
-        "n": "Mozzarella proteica",
-        "qty": 49,
-        "unit": "g"
-      },
-      {
-        "n": "Pomodorini",
-        "qty": 35,
-        "unit": "g"
-      },
-      {
-        "n": "Insalata",
-        "qty": 25,
-        "unit": "g"
-      },
-      {
-        "n": "Maionese",
-        "qty": 16,
-        "unit": "g"
-      },
-      {
-        "n": "Glassa balsamica",
-        "qty": 10,
-        "unit": "g"
-      },
-      {
-        "n": "Olio EVO",
-        "qty": 5,
-        "unit": "g"
-      }
-    ],
-    "note": "Manzo crudo: acquistalo il giorno stesso."
-  },
-  "Polpette di pollo al limone (tua porzione)": {
-    "ingredienti": [
-      {
-        "n": "Petto di pollo",
-        "qty": 150,
-        "unit": "g"
-      },
-      {
-        "n": "Ricotta",
-        "qty": 5,
-        "unit": "g"
-      },
-      {
-        "n": "Parmigiano Reggiano",
-        "qty": 2.5,
-        "unit": "g"
-      },
-      {
-        "n": "Albume d'uovo",
-        "qty": 12.5,
-        "unit": "ml"
-      },
-      {
-        "n": "Farina",
-        "qty": 5,
-        "unit": "g"
-      },
-      {
-        "n": "Burro",
-        "qty": 5,
-        "unit": "g"
-      },
-      {
-        "n": "Vino bianco secco",
-        "qty": 25,
-        "unit": "ml"
-      },
-      {
-        "n": "Latte intero",
-        "qty": 75,
-        "unit": "ml"
-      },
-      {
-        "n": "Succo di limone",
-        "qty": 12.5,
-        "unit": "ml"
-      },
-      {
-        "n": "Scorza di limone",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Prezzemolo",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Sale",
-        "qty": null,
-        "unit": "q.b."
-      },
-      {
-        "n": "Pepe",
-        "qty": null,
-        "unit": "q.b."
-      }
-    ]
-  }
-};
-/* I 7 giorni della settimana della spesa, a partire dal sabato (giorno in
-   cui Silvana fa la spesa) fino al venerdi' successivo. */
-const ALIM_SETTIMANA_GIORNI = [
-  { key:'sab', label:'Sabato' },
-  { key:'dom', label:'Domenica' },
-  { key:'lun', label:'Lunedì' },
-  { key:'mar', label:'Martedì' },
-  { key:'mer', label:'Mercoledì' },
-  { key:'gio', label:'Giovedì' },
-  { key:'ven', label:'Venerdì' },
-];
-/* Valore speciale assegnabile a un giorno di "Componi la tua settimana":
-   significa "so gia' che questo giorno non seguo il piano" (es. mangi
-   fuori, ospiti, ecc.), a differenza di "non assegnato" che vuol dire
-   solo "non ho ancora scelto". Conta come giorno assegnato (vedi
-   assignedCount) ma non contribuisce ingredienti alla lista della spesa. */
-const ALIM_NIENTE_ID = '__niente__';
 const ALIM_GIORNI = [
   {
     "id": "alim-a",
@@ -4706,11 +4381,33 @@ async function loadAlimEntry(date){
    (opzione selezionata + extra), adattata alla forma dati di questa app. */
 async function saveAlimEntry(date, entry){
   await window.storage.set(alimKey(date), JSON.stringify({ ...entry, date }), false);
+  /* Tiene allineata la copia in memoria (vedi listAlimEntries) cosi' le
+     statistiche non devono rileggere tutto dal database a ogni apertura. */
+  if(alimEntriesCache){
+    const nuova = { key: alimKey(date), ...entry, date };
+    const i = alimEntriesCache.findIndex(x=>x.date===date);
+    if(i>=0) alimEntriesCache[i] = nuova; else alimEntriesCache.push(nuova);
+  }
 }
+/* Copia in memoria di tutte le registrazioni alimentari: si riempie alla
+   prima lettura (o in anticipo, quando apri Alimentazione) e poi resta
+   valida perche' ogni salvataggio/cancellazione la aggiorna. */
+let alimEntriesCache = null;
+let alimEntriesInCorso = null;
 async function listAlimEntries(){
+  if(alimEntriesCache) return alimEntriesCache;
+  if(!alimEntriesInCorso){
+    alimEntriesInCorso = listAlimEntriesDaDb().then(r=>{
+      if(r) alimEntriesCache = r;
+      return r || [];
+    }).finally(()=>{ alimEntriesInCorso = null; });
+  }
+  return alimEntriesInCorso;
+}
+async function listAlimEntriesDaDb(){
   try{
     const res = await window.storage.list('alim2-v1-', false);
-    if(!res || !res.items) return [];
+    if(!res || !res.items) return null;
     /* Come per listSessionsDetailed: niente piu' una get() di rete per ogni
        giorno di alimentazione salvato, riusiamo il contenuto gia' incluso
        nella query di list(). */
@@ -4721,10 +4418,11 @@ async function listAlimEntries(){
       return null;
     });
     return results.filter(Boolean);
-  }catch(e){ return []; }
+  }catch(e){ return null; }
 }
 async function deleteAlimEntry(date){
   await window.storage.delete(alimKey(date), false);
+  if(alimEntriesCache) alimEntriesCache = alimEntriesCache.filter(x=>x.date!==date);
 }
 /* ============== MIGRAZIONE UNA TANTUM — vecchio diario (alim-v1-) ==============
    La versione precedente dell'Alimentazione salvava ogni giorno come
@@ -4793,307 +4491,6 @@ async function migrateOldAlimEntriesOnce(){
     }
     await window.storage.set(ALIM_MIGRAZIONE_KEY, 'ok', false);
   }catch(e){ /* la migrazione e' best-effort: nessun blocco dell'app se fallisce */ }
-}
-/* "Componi la tua settimana": un unico piano settimanale ricorrente (non
-   legato a una data precisa) che Silvana riscrive ogni sabato quando fa la
-   spesa. Salviamo solo la mappa giorno-della-settimana -> id della variante
-   scelta; { sab:'alim-a', dom:null, ... }. */
-const ALIM_SETTIMANA_KEY = 'alim-settimana-v1';
-async function loadAlimSettimana(){
-  try{
-    const r = await window.storage.get(ALIM_SETTIMANA_KEY, false);
-    if(r && r.value) return JSON.parse(r.value);
-  }catch(e){}
-  return {};
-}
-async function saveAlimSettimana(giorni){
-  await window.storage.set(ALIM_SETTIMANA_KEY, JSON.stringify(giorni), false);
-}
-/* ============== ALIMENTAZIONE > COMPONI LA TUA SETTIMANA ============== */
-let settimanaEditDayKey = null;
-async function renderComponiSettimana(){
-  state.screen = 'alimSettimana';
-  closeAllOverlays();
-  setTimerBarVisible(false);
-  const settimana = await loadAlimSettimana();
-  app.innerHTML = `
-    <div class="topbar">
-      <button class="back" id="btnBack">${ICO.back}</button>
-      <div class="titles"><h1>La tua settimana</h1><div class="eyebrow" style="margin-top:3px;">Dal sabato della spesa al venerdì</div></div>
-    </div>
-    <div class="wrap">
-      <div class="warmup-note">${ICO.info}<span>Assegna una variante a ogni giorno: la userai come promemoria e per generare la lista della spesa. Non registra automaticamente nulla — per quello resta "Cosa mangi stasera?".</span></div>
-      <div class="section-label">I 7 giorni</div>
-      <div id="settimanaGiorniList"></div>
-      <button class="cta-next" id="btnVediSpesa" style="margin-top:6px;">
-        <div class="cta-next-title">Lista della spesa</div>
-        <div class="cta-next-sub">Quantità totali per questa settimana</div>
-        <div class="cta-next-arrow">${ICO.chev}</div>
-      </button>
-      <button class="text-link-btn" id="btnSvuotaSettimana">Svuota tutta la settimana</button>
-    </div>
-    <div class="picker-sheet" id="pickerSheetSettimana">
-      <div class="picker-sheet-inner">
-        <div class="picker-head"><h3 id="pickerSettimanaTitle">Scegli variante</h3><button id="pickerCloseSettimana">${ICO.close}</button></div>
-        <div class="picker-scroll">
-          <div class="picker-group">
-            <button class="picker-item" data-gid="${ALIM_NIENTE_ID}" style="flex-direction:column;align-items:flex-start;gap:3px;padding:14px 12px;">
-              <span style="font-weight:700;color:var(--text);">Niente</span>
-              <span style="font-size:11.5px;color:var(--text-faint);font-family:var(--mono);">Nessun pasto pianificato — non entra nella lista della spesa</span>
-            </button>
-            <button class="picker-item" data-gid="">
-              <span style="color:var(--text-faint);">Torna a "non assegnato"</span>
-            </button>
-            ${alimVariantiPickerHTML()}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-  document.getElementById('btnBack').onclick = renderAlimentazione;
-  document.getElementById('btnVediSpesa').onclick = renderListaSpesa;
-  document.getElementById('btnSvuotaSettimana').onclick = ()=>{
-    showConfirm('Svuotare tutti i giorni della settimana? Dovrai riassegnare le varianti da capo.', async ()=>{
-      try{
-        await saveAlimSettimana({});
-        showToast('Settimana svuotata');
-        renderComponiSettimana();
-      }catch(e){ showToast('Errore salvataggio — riprova'); }
-    }, 'Svuota', 'Annulla');
-  };
-  document.getElementById('pickerCloseSettimana').onclick = ()=> document.getElementById('pickerSheetSettimana').classList.remove('open');
-  document.getElementById('pickerSheetSettimana').addEventListener('click', (e)=>{ if(e.target.id==='pickerSheetSettimana') e.currentTarget.classList.remove('open'); });
-  app.querySelectorAll('#pickerSheetSettimana .picker-item').forEach(btn=>{
-    btn.addEventListener('click', async ()=>{
-      if(!settimanaEditDayKey) return;
-      const gid = btn.dataset.gid;
-      const cur = await loadAlimSettimana();
-      if(gid) cur[settimanaEditDayKey] = gid; else delete cur[settimanaEditDayKey];
-      try{
-        await saveAlimSettimana(cur);
-        document.getElementById('pickerSheetSettimana').classList.remove('open');
-        renderSettimanaGiorniList(cur);
-      }catch(e){ showToast('Errore salvataggio — riprova'); }
-    });
-  });
-  renderSettimanaGiorniList(settimana);
-}
-function renderSettimanaGiorniList(settimana){
-  const list = document.getElementById('settimanaGiorniList');
-  if(!list) return;
-  list.innerHTML = ALIM_SETTIMANA_GIORNI.map(d=>{
-    const gid = settimana[d.key];
-    const isNiente = gid === ALIM_NIENTE_ID;
-    const gi = (gid && !isNiente) ? ALIM_GIORNI.find(g=>g.id===gid) : null;
-    return `
-      <button class="week-day-row" data-day="${d.key}">
-        <div class="wdr-day">${d.label}</div>
-        <div class="wdr-info">
-          ${gi ? `
-            <div class="wdr-variant">Variante ${gi.lettera} — ${alimCenaName(gi)}</div>
-            <div class="wdr-sub">Pranzo: ${alimPranzoName(gi)}</div>
-          ` : isNiente ? `
-            <div class="wdr-variant" style="color:var(--text-faint);">Niente — nessun pasto pianificato</div>
-          ` : `<div class="wdr-variant unset">Non assegnato — tocca per scegliere</div>`}
-        </div>
-        <div class="hc-arrow">${ICO.chev}</div>
-      </button>
-    `;
-  }).join('');
-  list.querySelectorAll('.week-day-row').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      settimanaEditDayKey = btn.dataset.day;
-      const dayLabel = ALIM_SETTIMANA_GIORNI.find(d=>d.key===settimanaEditDayKey).label;
-      document.getElementById('pickerSettimanaTitle').textContent = `Cosa mangi ${dayLabel.toLowerCase()}?`;
-      document.getElementById('pickerSheetSettimana').classList.add('open');
-    });
-  });
-}
-/* Somma le quantita' di ogni ingrediente sui giorni assegnati nella
-   settimana: colazione/spuntini/pranzo vengono presi da ALIM_GIORNI (gia'
-   in porzione singola), la cena viene presa da ALIM_CENE_RICETTE (gia' in
-   "tua quantita'", vedi commento li' sopra — mai raddoppiata qui).
-   Il raggruppamento e' per NOME ingrediente (non piu' nome+unita'): se lo
-   stesso alimento compare sia in grammi che in millilitri (capita solo con
-   l'albume d'uovo, che ha densita' praticamente identica all'acqua), i due
-   totali si sommano in un unico valore in grammi trattando 1 ml come 1 g —
-   un'approssimazione ragionevole per una lista della spesa, che altrimenti
-   mostrerebbe due righe separate per lo stesso ingrediente. Le altre unita'
-   non standard (uova, tortillas, lattina, scalogno) restano sempre distinte
-   per nome, dato che non compaiono mai miste con grammi/millilitri. */
-/* Alcuni ingredienti hanno nomi diversi da ricetta a ricetta ma per la spesa
-   sono la stessa cosa da comprare (i pomodorini sono comunque pomodori):
-   li uniamo SOLO qui, per la lista della spesa — nei dati dei singoli pasti
-   (tracking, Menu di consultazione) restano con il nome specifico della
-   ricetta, che li' resta utile. */
-const ALIM_SPESA_SINONIMI = {
-  'Pomodorini': 'Pomodori',
-};
-function computeListaSpesa(settimana){
-  const byName = {}; // nome -> { g:0, ml:0, other: {unit: qty} }
-  const notes = [];
-  const seenCene = new Set();
-  let assignedCount = 0;
-  function addQty(name, unit, qty){
-    name = ALIM_SPESA_SINONIMI[name] || name;
-    if(!byName[name]) byName[name] = { g:0, ml:0, other:{}, qb:false };
-    const entry = byName[name];
-    if(unit === 'g' || unit === 'ml') entry[unit] += qty;
-    else entry.other[unit] = (entry.other[unit]||0) + qty;
-  }
-  /* Ingredienti senza una quantita' numerica pulita (es. "sale q.b."): non
-     inventiamo un valore, ma li segnamo comunque come "da comprare" cosi'
-     compaiono nella lista spuntabile vera e propria invece che solo in una
-     nota a parte, facile da perdere. */
-  function addQb(name){
-    name = ALIM_SPESA_SINONIMI[name] || name;
-    if(!byName[name]) byName[name] = { g:0, ml:0, other:{}, qb:false };
-    byName[name].qb = true;
-  }
-  ALIM_SETTIMANA_GIORNI.forEach(d=>{
-    const gid = settimana[d.key];
-    if(!gid) return;
-    assignedCount++; // "Niente" conta come giorno assegnato (e' una scelta consapevole)
-    if(gid === ALIM_NIENTE_ID) return; // nessun pasto pianificato: niente ingredienti da aggiungere
-    const giorno = ALIM_GIORNI.find(g=>g.id===gid);
-    if(!giorno) return;
-    giorno.pasti.forEach(pasto=>{
-      if(pasto.id === 'cena'){
-        const ricetta = ALIM_CENE_RICETTE[pasto.nome];
-        /* Cene senza una voce in ALIM_CENE_RICETTE (es. varianti G-M, gia'
-           scritte come porzione singola): si usano direttamente i loro
-           ingredienti, come per gli altri pasti. */
-        if(!ricetta){ pasto.ingredienti.forEach(ing=> addQty(ing.n, ing.unit, ing.def)); return; }
-        ricetta.ingredienti.forEach(ing=> ing.qty == null ? addQb(ing.n) : addQty(ing.n, ing.unit, ing.qty));
-        if(ricetta.note && !seenCene.has(pasto.nome)){
-          notes.push(`${pasto.nome.replace(' (tua porzione)','')}: ${ricetta.note}`);
-          seenCene.add(pasto.nome);
-        }
-        return;
-      }
-      pasto.ingredienti.forEach(ing=> addQty(ing.n, ing.unit, ing.def));
-    });
-  });
-  const items = [];
-  Object.keys(byName).forEach(name=>{
-    const entry = byName[name];
-    let hasQty = false;
-    if(entry.g > 0 && entry.ml > 0){
-      /* presente sia in grammi che in millilitri: le uniamo in un'unica
-         riga in grammi (1 ml ~= 1 g) invece di mostrarle separate */
-      items.push({ n:name, unit:'g', qty: entry.g + entry.ml });
-      hasQty = true;
-    } else if(entry.g > 0){
-      items.push({ n:name, unit:'g', qty: entry.g });
-      hasQty = true;
-    } else if(entry.ml > 0){
-      items.push({ n:name, unit:'ml', qty: entry.ml });
-      hasQty = true;
-    }
-    Object.keys(entry.other).forEach(unit=>{
-      items.push({ n:name, unit, qty: entry.other[unit] });
-      hasQty = true;
-    });
-    if(!hasQty && entry.qb){
-      /* solo "q.b.", nessuna quantita' precisa da nessuna ricetta: la riga
-         compare comunque, cosi' non te la dimentichi al supermercato. */
-      items.push({ n:name, unit:'q.b.', qty:null });
-    }
-  });
-  items.sort((a,b)=> a.n.localeCompare(b.n, 'it'));
-  return { items, notes, assignedCount };
-}
-/* Spunte della lista della spesa: salvate su Firestore (stesso storage di
-   tutto il resto), cosi' restano anche chiudendo l'app al supermercato.
-   La chiave di ogni voce e' nome+unita'. Le spunte si azzerano da sole se
-   cambi le varianti della settimana (la lista non e' piu' la stessa),
-   oppure a mano con "Azzera spunte". */
-const ALIM_SPESA_CHECK_KEY = 'alim-spesa-check-v1';
-function spesaItemKey(it){ return it.n+'|'+it.unit; }
-async function loadSpesaChecks(firma){
-  try{
-    const r = await window.storage.get(ALIM_SPESA_CHECK_KEY, false);
-    const v = r && r.value ? JSON.parse(r.value) : null;
-    if(v && v.firma === firma && v.checked) return v.checked;
-  }catch(e){}
-  return {};
-}
-async function saveSpesaChecks(firma, checked){
-  try{ await window.storage.set(ALIM_SPESA_CHECK_KEY, JSON.stringify({ firma, checked }), false); }
-  catch(e){ showToast('Errore salvataggio — riprova'); }
-}
-async function renderListaSpesa(){
-  state.screen = 'alimListaSpesa';
-  closeAllOverlays();
-  setTimerBarVisible(false);
-  const settimana = await loadAlimSettimana();
-  const { items, notes, assignedCount } = computeListaSpesa(settimana);
-  const firma = JSON.stringify(ALIM_SETTIMANA_GIORNI.map(d=> settimana[d.key] || ''));
-  const checked = await loadSpesaChecks(firma);
-  const recap = ALIM_SETTIMANA_GIORNI.map(d=>{
-    const gid = settimana[d.key];
-    if(gid === ALIM_NIENTE_ID) return `${d.label.slice(0,3)} Niente`;
-    const gi = gid ? ALIM_GIORNI.find(g=>g.id===gid) : null;
-    return `${d.label.slice(0,3)} ${gi ? gi.lettera : '—'}`;
-  }).join(' · ');
-  app.innerHTML = `
-    <div class="topbar">
-      <button class="back" id="btnBack">${ICO.back}</button>
-      <div class="titles"><h1>Lista della spesa</h1><div class="eyebrow" style="margin-top:3px;">${assignedCount}/7 giorni assegnati</div></div>
-    </div>
-    <div class="wrap">
-      <div class="warmup-note">${ICO.info}<span>${recap}</span></div>
-      ${assignedCount === 0 ? `
-        <div class="cron-empty">Non hai ancora assegnato nessun giorno.<br>Torna indietro e scegli una variante per almeno un giorno.</div>
-      ` : `
-        <div class="section-label">Da comprare</div>
-        <div class="spesa-progress"><span id="spesaCount"></span><button id="btnAzzeraSpesa">Azzera spunte</button></div>
-        <div class="spesa-group" id="spesaDaPrendere"></div>
-        <div class="section-label" id="spesaPresiLabel">Già nel carrello</div>
-        <div class="spesa-group" id="spesaPresi"></div>
-        ${notes.length ? `
-          <div class="section-label">Inoltre, per le cene di questa settimana</div>
-          <div class="spesa-note-list">${notes.map(n=>`· ${n}`).join('<br>')}</div>
-        ` : ''}
-      `}
-    </div>
-  `;
-  document.getElementById('btnBack').onclick = renderComponiSettimana;
-  if(assignedCount === 0) return;
-  /* Tocca una riga per spuntarla: passa in fondo, barrata, nella sezione
-     "Già nel carrello"; ritoccala per rimetterla tra quelle da prendere. */
-  const rowHTML = it=>{
-    const k = spesaItemKey(it), on = !!checked[k];
-    return `<div class="spesa-row spesa-check ${on?'preso':''}" data-k="${encodeURIComponent(k)}">
-      <span class="ing-check ${on?'on':''}" style="margin-right:12px;">${ICO.check}</span>
-      <span class="sp-name">${it.n}</span>
-      <span class="sp-qty">${it.qty == null ? 'q.b.' : (fmtMacro(it.qty)+' '+it.unit)}</span>
-    </div>`;
-  };
-  const disegna = ()=>{
-    const da = items.filter(it=>!checked[spesaItemKey(it)]);
-    const presi = items.filter(it=> checked[spesaItemKey(it)]);
-    document.getElementById('spesaDaPrendere').innerHTML = da.length ? da.map(rowHTML).join('') : '<div class="cron-empty" style="padding:14px 0;">Hai preso tutto ✓</div>';
-    document.getElementById('spesaPresi').innerHTML = presi.map(rowHTML).join('');
-    document.getElementById('spesaPresiLabel').style.display = presi.length ? '' : 'none';
-    document.getElementById('spesaCount').textContent = `${presi.length}/${items.length} presi`;
-    app.querySelectorAll('.spesa-row.spesa-check').forEach(row=>{
-      row.onclick = ()=>{
-        const k = decodeURIComponent(row.dataset.k);
-        if(checked[k]) delete checked[k]; else checked[k] = true;
-        disegna();
-        saveSpesaChecks(firma, checked);
-      };
-    });
-  };
-  disegna();
-  document.getElementById('btnAzzeraSpesa').onclick = ()=>{
-    showConfirm('Togliere tutte le spunte dalla lista della spesa?', async ()=>{
-      Object.keys(checked).forEach(k=> delete checked[k]);
-      disegna();
-      await saveSpesaChecks(firma, checked);
-    }, 'Azzera', 'Annulla');
-  };
 }
 /* Contributo di un singolo ingrediente ai macro, scalato dalla quantita'
    effettivamente inserita rispetto alla quantita' di base del piano. */
@@ -5216,15 +4613,16 @@ async function renderAlimentazione(){
   closeAllOverlays();
   setTimerBarVisible(false);
   const today = todayLocalISO();
-  const draft = await loadAlimEntry(today);
+  listAlimEntries(); // precarica le registrazioni: le statistiche si aprono subito
+  const [draft, nMieiAlimenti] = await Promise.all([
+    loadAlimEntry(today),
+    caricaMieiAlimenti().then(l=>l.length).catch(()=>null),
+  ]);
   const hasDraft = !!(draft && draft.finalized === false);
   const draftGiorno = hasDraft ? giornoOrLibero(draft.giornoBaseId) : null;
   const draftIsLibero = !!draftGiorno && draftGiorno.id === ALIM_LIBERO_ID;
   const showResume = hasDraft && !!draftGiorno;
   const hasFinalizedToday = !!(draft && draft.finalized === true);
-  const settimana = await loadAlimSettimana();
-  let nMieiAlimenti = null;
-  try{ nMieiAlimenti = (await caricaMieiAlimenti()).length; }catch(e){}
   const nome = displayNameOf(currentUser);
   app.innerHTML = `
     <button class="home-back-btn" id="btnBack">${ICO.back}</button>
@@ -5278,20 +4676,6 @@ async function renderAlimentazione(){
         </div>
         <div class="hc-arrow">${ICO.chev}</div>
       </button>
-      <div class="section-label">Componi la tua settimana</div>
-      <button class="week-strip-card" id="btnComponiSettimana">
-        <div class="week-strip">
-          ${ALIM_SETTIMANA_GIORNI.map(d=>{
-            const gid = settimana[d.key];
-            return `
-              <div class="week-day-chip ${gid ? 'filled' : ''}">
-                <div class="wdc-day">${d.label.slice(0,3)}</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-        <div class="week-strip-cta"><span>Modifica e vedi lista della spesa</span>${ICO.chev}</div>
-      </button>
     </div>
     <div class="picker-sheet" id="pickerSheetAlim">
       <div class="picker-sheet-inner">
@@ -5310,7 +4694,6 @@ async function renderAlimentazione(){
   document.getElementById('btnStatsAlim').onclick = renderStatsAlimentazione;
   document.getElementById('btnMenuAlim').onclick = renderMenuAlimentazione;
   document.getElementById('btnStoricoAlim').onclick = renderStoricoAlimentazione;
-  document.getElementById('btnComponiSettimana').onclick = renderComponiSettimana;
   if(showResume){
     document.getElementById('btnResumeAlim').onclick = ()=> renderGiornoAlimentare(draftGiorno.id);
     document.getElementById('btnRestartAlim').onclick = ()=>{
@@ -5421,12 +4804,15 @@ let statsAlimPoints = [];
 let statsAlimRange = { from:null, to:null };
 async function getAlimMacroHistory(macroType){
   const entries = await listAlimEntries();
-  const points = entries
-    .filter(e=> e.finalized !== false)
-    .map(e=>{
-      const totals = entryTotals(e);
-      return { date: e.date, cm: Math.round(totals[macroType]*10)/10 };
-    });
+  /* Contano tutte le giornate in cui c'e' qualcosa di registrato, anche se
+     non hai premuto "Salva registrazione" (il diario si salva da solo a ogni
+     modifica): prima quelle giornate restavano fuori dalle statistiche. */
+  const points = [];
+  entries.forEach(e=>{
+    const totals = entryTotals(e);
+    if(!(totals.kcal > 0)) return;
+    points.push({ date: e.date, cm: Math.round(totals[macroType]*10)/10 });
+  });
   points.sort((a,b)=> a.date.localeCompare(b.date));
   return points;
 }
@@ -5510,7 +4896,7 @@ function updateAlimChartUI(){
   const chartMeta = document.getElementById('chartMetaA');
   if(!chartWrap) return;
   if(points.length === 0){
-    chartWrap.innerHTML = `<div class="stat-empty">Nessuna registrazione conclusa in questo intervallo.</div>`;
+    chartWrap.innerHTML = `<div class="stat-empty">Nessuna registrazione in questo intervallo.</div>`;
     chartMeta.innerHTML = ''; prBadge.style.display='none';
     return;
   }
@@ -10108,14 +9494,37 @@ let statsRange = { from:null, to:null };
    storico fino a 3 volte separate (orfani, conteggio totale, storico
    dell'esercizio): ora lo storage viene interrogato una volta sola e il
    resto è calcolo locale, immediato. */
+let sessionsRawInCorso = null;
 async function getAllSessionsRaw(){
-  const results = await Promise.all(allGiorni().map(async (g)=>{
-    const sessions = await listSessionsDetailed(g.id);
-    return sessions.map(s=> ({ giorno:g, giornoId:g.id, sessionId:s.sessionId, date:s.date, log:s.log }));
-  }));
-  const out = results.flat();
-  out.sort((a,b)=> b.date.localeCompare(a.date) || b.sessionId.localeCompare(a.sessionId));
-  return out;
+  if(sessionsRawCache) return sessionsRawCache;
+  if(!sessionsRawInCorso){
+    sessionsRawInCorso = getAllSessionsRawDaDb().then(r=>{
+      if(r) sessionsRawCache = r;
+      return r || [];
+    }).finally(()=>{ sessionsRawInCorso = null; });
+  }
+  return sessionsRawInCorso;
+}
+/* Una sola interrogazione per tutte le sessioni (prima una per ogni giorno di
+   ogni scheda, ripetuta a ogni cambio di scheda delle statistiche); ogni
+   sessione viene poi assegnata al suo giorno dal prefisso della chiave. */
+async function getAllSessionsRawDaDb(){
+  try{
+    const res = await window.storage.list('log-v2-', false);
+    if(!res || !res.items) return null;
+    const giorni = allGiorni().slice().sort((a,b)=> b.id.length - a.id.length);
+    const out = [];
+    res.items.forEach(it=>{
+      const g = giorni.find(x=> it.key.startsWith(`log-v2-${x.id}-`));
+      if(!g || !it.value) return;
+      try{
+        const log = JSON.parse(it.value);
+        out.push({ giorno:g, giornoId:g.id, sessionId: it.key.slice(`log-v2-${g.id}-`.length), date: log.date || todayLocalISO(), log });
+      }catch(e){}
+    });
+    out.sort((a,b)=> b.date.localeCompare(a.date) || b.sessionId.localeCompare(a.sessionId));
+    return out;
+  }catch(e){ return null; }
 }
 /* Trova negli storici salvati eventuali esercizi che non esistono più in NESSUN
    ciclo (attuale o precedente), così le loro statistiche restano comunque
